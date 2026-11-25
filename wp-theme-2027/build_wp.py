@@ -3,9 +3,32 @@
 import re, shutil, os, sys, json, zipfile
 from pathlib import Path
 
-SITE = Path('/home/claude/rolmax/site')
-SRC = Path('/home/claude/rolmax/wp/src')
-OUT = Path('/home/claude/rolmax/wp/build/rolmax-2027')
+HERE = Path(__file__).resolve().parent
+SITE = Path(os.environ.get('RX_SITE', HERE.parent / 'docs'))
+SRC = Path(os.environ.get('RX_SRC', HERE / 'src'))
+OUT = Path(os.environ.get('RX_OUT', HERE / 'build' / 'rolmax-2027'))
+
+def wp_links(js: str) -> str:
+    """Linki do maszyn i kategorii (#maszyna-…, #oferta-…) → MU()/CU(), które w WordPressie dają prawdziwe adresy."""
+    n0 = js.count('#maszyna-') + js.count('#oferta')
+    js = re.sub(r'#maszyna-\$\{([^}]+)\}', r'${MU(\1)}', js)
+    js = re.sub(r"'#maszyna-([a-z0-9-]+)'", r"MU('\1')", js)
+    js = re.sub(r'#oferta-\$\{([^}]+)\}', r'${CU(\1)}', js)
+    js = js.replace("'#oferta-'+", 'CU(').replace("CU(c.s;", 'CU(c.s);')
+    js = js.replace('href="#oferta"', 'href="${CU(\'\')}"')
+    left = re.findall(r'#(?:maszyna-|oferta-\$|oferta")[^\n]{0,40}', js)
+    if left: sys.exit('Nieprzepisane linki: %r' % left[:5])
+    print('linki maszyn/kategorii przepisane:', n0 - js.count('#maszyna-') - js.count('#oferta'))
+    return js
+
+def machines_json(out: Path):
+    """docs/data.js (window.RX) → data/machines.json do importu w WordPressie."""
+    import subprocess
+    code = "global.window={};require(process.argv[1]);process.stdout.write(JSON.stringify(window.RX))"
+    rx = json.loads(subprocess.check_output(['node', '-e', code, str(SITE / 'data.js')]))
+    out.mkdir(parents=True, exist_ok=True)
+    (out / 'machines.json').write_text(json.dumps(rx, ensure_ascii=False, indent=1), encoding='utf-8')
+    print('maszyny:', sum(len(c['items']) for c in rx), 'w', len(rx), 'kategoriach')
 
 def js_assets(src: str) -> str:
     """Zamienia literały 'assets/...' w kodzie JS na RXT+'assets/...' (adres katalogu motywu)."""
@@ -87,7 +110,7 @@ def main():
     js = html[a:b]
     js = must(js, "Date.parse('2027-02-24T00:00:00+01:00')", "Date.parse((window.RXWP&&RXWP.jub)||'2027-02-24T00:00:00+01:00')")
     js = must(js, "function route(){\n  const h=location.hash.slice(1); const app=$('#app');",
-              "function route(){\n  if(!RXWP.front) return;\n  const h=location.hash.slice(1); const app=$('#app');")
+              "function route(){\n  if(!RXWP.front||rxGo()) return;\n  const h=location.hash.slice(1); const app=$('#app');")
     js = must(js, "else { if(!$('.hero video')||app.dataset.view!=='home'){ app.innerHTML=home(); app.dataset.view='home'; mountHome(); animate(); }",
               "else { if(app.dataset.view!=='home'){ rxRestoreHome(app); app.dataset.view='home'; mountHome(); animate(); }")
     js = must(js, "  app.dataset.view='sub'; mountHome(); animate(); window.scrollTo(0,0);",
@@ -96,6 +119,7 @@ def main():
               "document.addEventListener('click',e=>{const a=e.target.closest('a[href=\"#home\"]'); if(!a) return; e.preventDefault(); if(!RXWP.front){ location.href=RXWP.home; return; }")
     js = must(js, "window.addEventListener('hashchange',route); route(); newsletter();",
               "rxBoot(); window.addEventListener('hashchange',route); route(); newsletter();")
+    js = wp_links(js)
     js = js_assets(js)
     wpjs = (SRC / 'js' / 'rx-wp.js').read_text(encoding='utf-8')
     # fragmenty strony głównej → funkcje wypełniające sekcje
@@ -125,6 +149,7 @@ def main():
     (OUT / 'js' / 'app.js').write_text(js, encoding='utf-8')
     data = (SITE / 'data.js').read_text(encoding='utf-8')
     (OUT / 'js' / 'data.js').write_text(js_assets(data), encoding='utf-8')
+    machines_json(OUT / 'data')
     # --- zasoby ---
     shutil.copytree(SITE / 'assets', OUT / 'assets')
     shutil.copy(SRC / 'assets-wp.css', OUT / 'assets' / 'rolmax-wp.css') if (SRC / 'assets-wp.css').exists() else None
@@ -148,7 +173,8 @@ def main():
     footer = ("</main>" + php_assets(foot_html) + "\n<?php wp_footer(); ?>\n</body>\n</html>\n")
     (OUT / 'header.php').write_text(header, encoding='utf-8')
     (OUT / 'footer.php').write_text(footer, encoding='utf-8')
-    print('OK', OUT)
+    zp = shutil.make_archive(str(OUT), 'zip', OUT.parent, OUT.name)
+    print('OK', OUT, '→', zp)
 
 if __name__ == '__main__':
     main()

@@ -5,13 +5,16 @@
  */
 if ( ! defined( 'ABSPATH' ) ) exit;
 
-define( 'RX_VER', '1.0.0' );
+define( 'RX_VER', '1.1.0' );
 define( 'RX_URI', get_template_directory_uri() );
 
 require_once __DIR__ . '/inc/sections.php';
 require_once __DIR__ . '/inc/elementor.php';
 require_once __DIR__ . '/inc/setup.php';
 require_once __DIR__ . '/inc/customizer.php';
+require_once __DIR__ . '/inc/machines.php';
+require_once __DIR__ . '/inc/machines-view.php';
+require_once __DIR__ . '/inc/seo.php';
 
 add_action( 'after_setup_theme', function () {
 	add_theme_support( 'title-tag' );
@@ -33,7 +36,11 @@ add_action( 'wp_enqueue_scripts', function () {
 		'front' => is_front_page() ? 1 : 0,
 		'home'  => home_url( '/' ),
 		'jub'   => get_theme_mod( 'rx_jub_date', '2027-02-24T00:00:00+01:00' ),
+		'offer' => rx_mb_url(),
 	) ) . ';', 'before' );
+	/* Oferta z bazy (Maszyny w kokpicie) zamiast danych wbudowanych w data.js. */
+	$rx = rx_machines_rx();
+	if ( $rx ) wp_add_inline_script( 'rx-data', 'window.RX=' . wp_json_encode( $rx, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES ) . ';', 'after' );
 	wp_enqueue_script( 'rx-app', RX_URI . '/js/app.js', array( 'rx-data' ), RX_VER, true );
 }, 999 );
 
@@ -41,4 +48,4 @@ add_action( 'wp_enqueue_scripts', function () {
 remove_action( 'wp_head', 'print_emoji_detection_script', 7 );
 remove_action( 'wp_print_styles', 'print_emoji_styles' );
 
-add_filter( 'body_class', function ( $c ) { $c[] = 'rx'; if ( is_front_page() ) $c[] = 'rx-front'; return $c; } );
+add_filter( 'body_class', function ( $c ) { $c[] = 'rx'; if ( is_front_page() ) $c[] = 'rx-front'; if ( is_singular( 'maszyna' ) || is_tax( 'kategoria_maszyn' ) || is_post_type_archive( 'maszyna' ) ) $c[] = 'rx-oferta'; return $c; } );

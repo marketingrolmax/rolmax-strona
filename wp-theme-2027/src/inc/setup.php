@@ -80,7 +80,16 @@ function rx_admin_page() {
 	echo '<form method="post" action="' . esc_url( admin_url( 'admin-post.php' ) ) . '">';
 	wp_nonce_field( 'rx_home' );
 	echo '<input type="hidden" name="action" value="rx_home"><p><button class="button">Utwórz od nowa stronę główną Rolmax</button> <small>(nowa strona z domyślnymi sekcjami; obecna zostaje w Stronach)</small></p></form>';
-	echo '<p>Podstrony (oferta, maszyny, usługi, kontakt, pokazy DEMO, używane, finansowanie CNH Capital) działają w tym etapie jak w projekcie — pod adresami z #, np. <code>' . esc_html( home_url( '/#maszyna-t5s' ) ) . '</code>.</p></div>';
+	/* Maszyny (etap 2) */
+	$cnt = wp_count_posts( 'maszyna' );
+	echo '<h2>Maszyny</h2>';
+	if ( isset( $_GET['rx_imp'] ) ) { $r = array_map( 'intval', explode( '-', sanitize_text_field( wp_unslash( $_GET['rx_imp'] ) ) ) ); echo '<div class="notice notice-success"><p>Import maszyn: nowe ' . $r[0] . ', zaktualizowane ' . ( $r[1] ?? 0 ) . ', pominięte ' . ( $r[2] ?? 0 ) . '.</p></div>'; }
+	if ( isset( $_GET['rx_err'] ) ) echo '<div class="notice notice-error"><p>Nie znaleziono pliku z danymi maszyn w motywie.</p></div>';
+	echo '<p>Opublikowane: <b>' . (int) ( $cnt->publish ?? 0 ) . '</b> · <a href="' . esc_url( admin_url( 'edit.php?post_type=maszyna' ) ) . '">Edytuj maszyny</a> · adres oferty: <a href="' . esc_url( rx_mb_url() ) . '" target="_blank">' . esc_html( rx_mb_url() ) . '</a></p>';
+	echo '<form method="post" action="' . esc_url( admin_url( 'admin-post.php' ) ) . '">';
+	wp_nonce_field( 'rx_import' );
+	echo '<input type="hidden" name="action" value="rx_import"><p><button class="button">Importuj brakujące maszyny</button> <label><input type="checkbox" name="rx_update" value="1"> nadpisz też istniejące danymi z motywu (zmiany z kokpitu zostaną zastąpione)</label></p></form>';
+	echo '<p>Pozostałe podstrony (usługi, kontakt, pokazy DEMO, używane, finansowanie CNH Capital) działają w tym etapie jeszcze pod adresami z #, np. <code>' . esc_html( home_url( '/#kontakt' ) ) . '</code>.</p></div>';
 }
 add_action( 'admin_post_rx_home', function () {
 	if ( ! current_user_can( 'manage_options' ) || ! check_admin_referer( 'rx_home' ) ) wp_die( 'Brak uprawnień.' );

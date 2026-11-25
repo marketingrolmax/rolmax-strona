@@ -712,7 +712,7 @@ stary_url,nowy_url,status,typ,tytul
 /pl/maszyny,/pl/maszyny,200 – URL zachowany 1:1,oferta,Oferta
 /pl/maszyny/kombajny-zbozowe,/pl/maszyny/kombajny-zbozowe,200 – URL zachowany 1:1,kategoria,Kombajny zbożowe
 /pl/maszyny/kombajny-zbozowe/ch,/pl/maszyny/kombajny-zbozowe/ch,200 – URL zachowany 1:1,produkt,CH
-/pl/maszyny/kombajny-zbozowe/cr-revelation-stage-v,/pl/maszyny/kombajny-zbozowe/cr-revelation-stage-v,200 – URL zachowany 1:1,produkt,CR REVELATION - STAGE V
+/pl/maszyny/kombajny-zbozowe/cr-revelation-stage-v,/pl/maszyny/kombajny-zbozowe/seria-cr,301 – NH połączył z Serią CR,produkt,CR REVELATION - STAGE V
 /pl/maszyny/kombajny-zbozowe/cx5-i-cx6-stage-v,/pl/maszyny/kombajny-zbozowe/cx5-i-cx6-stage-v,200 – URL zachowany 1:1,produkt,CX5 I CX6 - STAGE V
 /pl/maszyny/kombajny-zbozowe/cx7-i-cx8-stage-v,/pl/maszyny/kombajny-zbozowe/cx7-i-cx8-stage-v,200 – URL zachowany 1:1,produkt,CX7 I CX8 - STAGE V
 /pl/maszyny/kombajny-zbozowe/tc-stage-v,/pl/maszyny/kombajny-zbozowe/tc-stage-v,200 – URL zachowany 1:1,produkt,TC - STAGE V

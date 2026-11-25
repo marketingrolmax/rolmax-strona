@@ -1,4 +1,4 @@
-# Rolmax 2027 — przekazanie projektu (stan: 25.11.2026)
+# Rolmax 2027 — przekazanie projektu (stan: 25.11.2026, etap 2 maszyn)
 
 Nowa strona **rolmax.net.pl**. GK Rolmax to autoryzowany dealer i serwis New Holland z 4 oddziałami w woj. lubelskim. W 2027 obchodzi 30-lecie, jubileusz przypada 24.02.2027.
 Właściciel komunikuje się po polsku, krótko i bezpośrednio. Woli od razu zobaczyć efekt. Gdy coś mu się nie podoba, prosi o „cofnij”, a wtedy trzeba przywrócić poprzednią wersję co do znaku.
@@ -59,6 +59,7 @@ Właściciel komunikuje się po polsku, krótko i bezpośrednio. Woli od razu zo
 | Strony CNH Capital | moduł `cnhPage()` w `index.html`, grafiki `docs/assets/cnh/`, czcionki `docs/assets/fonts/montserrat-*` |
 | Motyw WP (etap 1) | `wp-theme-2027/src/` i skrypt budujący `wp-theme-2027/build_wp.py` |
 | Stary motyw WP | `wp-theme/rolmax-30/` jest **nieaktualny**, nie rozwijać go |
+| Repo `papeiroo/rolmax-strona` | do usunięcia, nie brać pod uwagę |
 | SEO / analiza | `seo/`, `scraper/`, `data/`, `README.md`, `NH-SYNC.md` |
 
 **Motyw `rolmax-2027` (etap 1, szkielet):**
@@ -73,7 +74,17 @@ Właściciel komunikuje się po polsku, krótko i bezpośrednio. Woli od razu zo
 - W Customizerze (`inc/customizer.php`) ustawia się datę licznika, napis na przycisku w nagłówku oraz telefon i e-mail w stopce.
 - Podstrony działają na razie przez `#` na stronie głównej, 1:1 z SPA.
 - **Test:** lokalny WordPress (SQLite) z Elementorem. Strona główna wygląda identycznie jak SPA przy 1536 i 390 px, a zmiany ustawień widżetów dają poprawny HTML. **Samego edytora Elementora nie testowano w przeglądarce.**
-- **Budowanie:** `python3 build_wp.py`, a potem spakuj `build/rolmax-2027` do ZIP. Ścieżki w skrypcie wskazują na katalog roboczy. Przy nowej sesji ustaw `SITE` na `docs/`.
+- **Budowanie:** `python3 wp-theme-2027/build_wp.py` — ścieżki liczone względem repo (`docs/` → `wp-theme-2027/build/rolmax-2027` + gotowy `rolmax-2027.zip`). Folder `build/` jest w .gitignore.
+
+**Motyw `rolmax-2027` (etap 2, maszyny — 25.11.2026):**
+- Typ wpisu `maszyna` + taksonomia `kategoria_maszyn` (kokpit → Maszyny). Adresy 1:1 ze starą stroną: `/pl/maszyny`, `/pl/maszyny/{kategoria}`, `/pl/maszyny/{kategoria}/{model}` (`inc/machines.php`, filtr `rx_machines_base`).
+- **Bezpośrednie odnośniki: ustaw `/%postname%` (bez końcowego `/`)** — stare adresy nie mają ukośnika na końcu.
+- Import: przy aktywacji motywu automatycznie z `data/machines.json` (generowany z `docs/data.js`); ręcznie: Wygląd → Rolmax → „Importuj brakujące maszyny” albo `wp rolmax maszyny [--update]`.
+- Karta, kategoria i oferta renderowane w PHP (`single-maszyna.php`, `taxonomy-kategoria_maszyn.php`, `archive-maszyna.php`, markup z `inc/machines-view.php`). Dane NH (modele, specyfikacje, broszury) są w HTML statycznie; `mountNhx()` zamienia je na interaktywne zakładki.
+- `window.RX` w WordPressie budowany z bazy (pamięć `rx_rx_data`), więc mega‑menu i kafelki pokazują to, co jest w kokpicie. Linki `#maszyna-…`/`#oferta-…` z SPA są przy budowaniu zamieniane na `MU()`/`CU()` (prawdziwe adresy); stare linki z # przekierowują (`rxGo()`).
+- SEO (`inc/seo.php`): tytuły, meta description, canonical, Open Graph, JSON-LD (Organization + 4× AutoDealer na stronie głównej i w ofercie, Product + BreadcrumbList na kartach). Gdy działa Yoast/Rank Math, tytuły/opisy/OG/okruszki zostawiamy wtyczce. Sitemapa WP (`/wp-sitemap.xml`) zawiera maszyny i kategorie.
+- 301 dla modeli wycofanych przez NH: `rx_retired()` w `inc/machines.php` (działa bez wtyczki) + pliki w `seo/`.
+- Test (lokalny WP 7.3 + SQLite, bez Elementora): wszystkie 64 stare adresy `/pl/maszyny/…` z `seo/url-map.csv` dają 200 albo 301, brak błędów PHP i JS, widok 1536/390 px jak w SPA.
 - Uwaga: ostatnio wysłany użytkownikowi ZIP ma jeszcze cofniętą stopkę kompaktową. Przed wgraniem trzeba zbudować go od nowa.
 
 ## 4. Co zostało do zrobienia (w kolejności)
@@ -82,7 +93,10 @@ Właściciel komunikuje się po polsku, krótko i bezpośrednio. Woli od razu zo
    - Dokończyć **stronę 2** (Produkty, na razie tylko sekcja „Ubezpieczenie od wszelkich ryzyk”) i **stronę 3** (Portal Klienta, na razie tylko przycisk logowania).
    - Zweryfikować przypis „Finansowanie 0%”, zwłaszcza opłatę wstępną 40% lub 30%.
 2. **Dane doradcy CNH** od użytkownika: imię i nazwisko, stanowisko i zdjęcie, do wpisania w `CNH_DORADCA`.
-3. **Motyw WP, etap 2:** przenieść podstrony na prawdziwe strony WordPressa z adresami bez `#`, zaczynając od **karty maszyny**. Potem oferta i kategorie, usługi, kontakt, CNH i używane. Maszyny jako własny typ wpisu z importem z `data.js` i `specs/*.json`. Dodać przekierowania z `seo/`.
+3. **Motyw WP, etap 2:** ✅ maszyny (karta, kategorie, oferta) — patrz sekcja 3. Dalej: usługi, blog/aktualności (`/pl/aktualnosci/…`), kontakt, CNH i używane pod prawdziwymi adresami.
+   - **SEO – treść:** ok. 50 starszych modeli ma jako opis skrót tekstu New Holland (duplikat). Napisać własne opisy Rolmax (2–3 zdania + lokalne odniesienie), jak dla nowości.
+   - Rozważyć nazwę kategorii „Ciągniki” zamiast „Traktory” (adres `/traktory` zostaje) — „ciągnik” to częstsze wyszukiwanie.
+   - Nowości z EIMA (10.11.2026): T2S, odświeżone T7 LWB/T7 HD, T4 F/N/V Auto Command, ładowarki przegubowe (Norcar) — dodać, jeśli Rolmax je sprzedaje.
 4. **Test na hostingu:** wgrać motyw na subdomenę testową, sprawdzić edytor Elementora (podgląd na żywo, przypinane sekcje przy przewijaniu, kategorie z animacją) i rozmiar ZIP-a (około 15 MB).
 5. **Maszyny używane:** prawdziwe ogłoszenia Rolmax (model, rok, motogodziny, cena netto lub brutto, oddział, wyposażenie, zdjęcia) w miejsce 4 przykładowych. Usunąć przy tym `demo:true` i notkę „Przykład”.
 6. **Backend** dla rezerwacji DEMO i ogłoszeń: moderacja, maile do doradcy z kopią do dyrektora, potem flota demo w czasie rzeczywistym. Opcje: A to mały backend lub pilot, B to kalendarze zasobów Google/M365, C to wtyczka WordPress. Decyzja należy do użytkownika.
@@ -99,6 +113,7 @@ Właściciel komunikuje się po polsku, krótko i bezpośrednio. Woli od razu zo
 - Napis na wstążce to „Finansowanie”, choć wytyczne NH mówią o „Finansowaniu fabrycznym”. W stopce i na liście rozwijanej zostaje pełna nazwa. Jeśli NH zgłosi uwagę, trzeba przywrócić „Finansowanie fabryczne”.
 
 **Odrzucone, nie wracać:**
+- **Osobna karta „CR Revelation – Stage V”:** NH połączył ją z „Serią CR” → usunięta, 301 na `seria-cr` (25.11.2026).
 - **Kompaktowa stopka.** Wersja „jak wstążka” i wersja z kolumnami zostały odrzucone i cofnięte. Zmieniać stopkę tylko na wyraźną prośbę i najpierw pokazać podgląd.
 - **Przesunięcie logo Rolmax** do srebrnej kreski: cofnięte.
 - **Szklany nagłówek w wariancie C**, pełna szerokość (podgląd `preview-navC`): użytkownik zrezygnował. Wybrany został styl A.
