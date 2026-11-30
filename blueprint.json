@@ -2,7 +2,7 @@
   "$schema": "https://playground.wordpress.net/blueprint-schema.json",
   "meta": {
     "title": "Rolmax – podgląd strony na WordPressie",
-    "description": "Motyw rolmax-2027 (1:1 z podglądem papeiroo.github.io/rolmax) z ofertą maszyn pod adresami /pl/maszyny/…",
+    "description": "Motyw rolmax-2027 (1:1 z podglądem podglądem w docs/) z ofertą maszyn pod adresami /pl/maszyny/…",
     "author": "Rolmax"
   },
   "landingPage": "/",

@@ -1,0 +1,109 @@
+# Rolmax 2027 — przekazanie projektu (stan: 25.11.2026)
+
+Nowa strona **rolmax.net.pl**. GK Rolmax to autoryzowany dealer i serwis New Holland z 4 oddziałami w woj. lubelskim. W 2027 obchodzi 30-lecie, jubileusz przypada 24.02.2027.
+Właściciel komunikuje się po polsku, krótko i bezpośrednio. Woli od razu zobaczyć efekt. Gdy coś mu się nie podoba, prosi o „cofnij”, a wtedy trzeba przywrócić poprzednią wersję co do znaku.
+
+## 1. Cel i założenia strony
+- Klient ma znaleźć **wszystko na stronie Rolmax**, bez odsyłania na newholland.com: modele, specyfikacje, broszury i finansowanie.
+- Strona generuje kontakty: pokazy DEMO, serwis, części (sklep rolmax-sklep.pl), finansowanie i maszyny używane.
+- Budowa marki premium na 30-lecie. Styl: **granat, chrom i srebro, „luksusowo”, bez tandety**.
+- Docelowo strona ma działać na **WordPressie i być edytowalna w Elementorze** (na razie w wersji darmowej, Pro jest możliwe później).
+
+## 2. Podjęte decyzje i dlaczego
+
+### Design
+- Paleta granat i chrom, czcionki Barlow / Barlow Condensed. Plik: `docs/assets/rolmax.css`.
+- **Wstążka na górze** w stylu „A”: napisy wersalikami, szerokie odstępy liter, bez ikon nad pozycjami. Na wierzchu są **Oferta, Usługi, Części, Serwis, Kontakt, Finansowanie**, reszta pod przyciskiem „Więcej”. Wstążka sama dopasowuje rozmiar (klasy nav-l … nav-xxs), a na wąskim ekranie zamienia się w menu z trzema kreskami.
+  - Oferta, Usługi i Części mają mega‑menu. Kliknięcie „Części” otwiera sklep.
+  - „Finansowanie” rozwija listę 3 stron CNH, a kliknięcie otwiera pierwszą.
+- Przycisk w nagłówku ma napis **„Pokazy DEMO”** z ikoną kalendarza.
+- Napis nad hero to **„Napędzani pasją”**, a licznik odlicza do **24.02.2027**.
+- Mapa doradców używa tylko zimnych kolorów, bez czerwieni, pomarańczu i różu.
+- **Stopka zostaje w obecnej, 4-kolumnowej wersji.** Próba wersji kompaktowej została odrzucona i cofnięta, o czym więcej w sekcji 5.
+
+### Struktura (SPA w `docs/index.html`, routing po `#`)
+- **Strona główna** składa się z sekcji: hero z wideo, kategorie, usługi, jubileusz, pasek wideo NH, eksplorator oferty, serwis 24/7, nowości, promocje, blog, aktualności, galeria i oddziały.
+- **Adresy podstron:**
+  - maszyny: `#oferta-<kategoria>`, `#maszyna-<slug>`;
+  - usługi: `#usluga-<slug>`;
+  - treści: `#blog`, `#wpis-<slug>`, `#promocje`;
+  - kontakt i jubileusz: `#kontakt`, `#jubileusz`;
+  - używane: `#uzywane`, `#uzywane-<id>`;
+  - finansowanie: `#cnh-finansowanie`, `#cnh-produkty`, `#cnh-portal`.
+- **Karta maszyny** pokazuje dane New Holland z plików `docs/assets/specs/<slug>.json` w zakładkach Przegląd, Modele, Specyfikacje, Funkcje i Broszury. Zakładka Modele pokazuje 4 kafelki i przycisk „Pokaż więcej”.
+- **Pokazy DEMO** to okno w 5 krokach: lokalizacja (mapa powiatów i gmin powiatu lubelskiego plus wyszukiwarka miejscowości OSM Nominatim), doradca, maszyna (zakładki „cała oferta” i „od ręki na placu”), termin i dane. Przypisanie obszarów do doradców jest w `DR_REP` i `DR_GEO` w `index.html`.
+- **Kontakt** to osobna podstrona z doradcami według oddziałów. Zdjęcia trafiają do `assets/team/<slug>.jpg`, a ich listę włącza zbiór `TEAM_PHOTOS`.
+- **Maszyny używane** to jedna lista z dwoma oznaczonymi źródłami („Od Rolmax” i „Od rolników”), filtrami, kreatorem „Wystaw maszynę” i ścieżką „Odkup”.
+- **Finansowanie fabryczne CNH Capital** to 3 strony według wytycznych New Holland, zakodowane 1:1: czcionka Montserrat oraz kolory #c4241f, #383838 i #e2e2e1. Wolno zmieniać tylko dane doradcy (`CNH_DORADCA`) i przekierowania przycisków:
+  - strona 1 → strona 2;
+  - strona 3 → portalklienta-cnh.fineasy.pl.
+
+### SEO
+- Plan „nic nie tracimy”: przekierowania 301 ze starych adresów, robots.txt i usunięcie martwych linków. Pliki są w `seo/` (url-map.csv, redirection-wordpress.csv, nginx-redirects.conf, robots.txt, dead-links.csv). Analiza starej strony jest w `README.md` i `data/`.
+- Porównanie oferty z katalogiem New Holland PL oraz plan bloga są w `NH-SYNC.md` i `nh/`.
+- Testy na WordPressie trzeba robić na **subdomenie** z wyłączonym indeksowaniem, najlepiej z hasłem, żeby nie powstała zduplikowana treść.
+
+### Technologia i hosting
+- **Podgląd:** GitHub Pages z folderu `docs/` oraz prywatny artefakt na claude.ai.
+  - Po każdej zmianie CSS podbij `?v=` w linku do `rolmax.css`.
+  - Lokalnie testuj Playwrightem przy szerokości 1536 i 390 px.
+- **WordPress:** motyw `rolmax-2027` (sekcja 3). Do testów: PHP 8.4 (8.5 daje ostrzeżenia w Elementorze), SSL Let's Encrypt, czysta instalacja WordPressa i Elementor.
+- **Brak backendu.** Rezerwacje DEMO i ogłoszenia z „Używanych” zapisują się w `localStorage` (`rx_drives`, `rx_used`). W kodzie są przygotowane punkty podpięcia `window.rxSendDrive` i `window.rxSendListing`.
+
+## 3. Co jest zrobione (pliki w repozytorium)
+| Obszar | Pliki |
+|---|---|
+| Cała strona (SPA) | `docs/index.html` (kod i szablony), `docs/data.js` (kategorie i maszyny `window.RX`), `docs/assets/rolmax.css` |
+| Dane NH na kartach maszyn | `docs/assets/specs/*.json` (54 pliki i `index.json`), źródło w `nh/specs/`. Zdjęcia NH są linkowane bezpośrednio z CDN NH |
+| Media | `docs/assets/hero.mp4`, `hero.webm`, `poster.jpg`, `img/`, logotypy `logo-rolmax.png`, `nh-logo.svg` |
+| Strony CNH Capital | moduł `cnhPage()` w `index.html`, grafiki `docs/assets/cnh/`, czcionki `docs/assets/fonts/montserrat-*` |
+| Motyw WP (etap 1) | `wp-theme-2027/src/` i skrypt budujący `wp-theme-2027/build_wp.py` |
+| Stary motyw WP | `wp-theme/rolmax-30/` jest **nieaktualny**, nie rozwijać go |
+| SEO / analiza | `seo/`, `scraper/`, `data/`, `README.md`, `NH-SYNC.md` |
+
+**Motyw `rolmax-2027` (etap 1, szkielet):**
+- `header.php` i `footer.php` są generowane przez `build_wp.py` z `docs/index.html`, więc źródłem prawdy pozostaje SPA.
+- `js/app.js` to kod SPA. Ścieżki `assets/` są w nim przepisane na `RXT` (adres katalogu motywu), a dołączona jest warstwa WordPress z funkcjami `rxHydrate`, `rxRestoreHome` i `rxBoot`.
+- Strona główna składa się z **13 widżetów Elementora „Rolmax · …”**:
+  - pola i wartości domyślne opisuje `inc/sections.php`;
+  - markup jest w `sections/*.php`;
+  - klasy widżetów są w `inc/elementor-widget.php`.
+- Po aktywacji motyw tworzy stronę „Strona główna Rolmax” z danymi Elementora i ustawia ją jako główną (`inc/setup.php`, panel Wygląd → Rolmax).
+- Bez Elementora `front-page.php` wyświetla sekcje domyślne.
+- W Customizerze (`inc/customizer.php`) ustawia się datę licznika, napis na przycisku w nagłówku oraz telefon i e-mail w stopce.
+- Podstrony działają na razie przez `#` na stronie głównej, 1:1 z SPA.
+- **Test:** lokalny WordPress (SQLite) z Elementorem. Strona główna wygląda identycznie jak SPA przy 1536 i 390 px, a zmiany ustawień widżetów dają poprawny HTML. **Samego edytora Elementora nie testowano w przeglądarce.**
+- **Budowanie:** `python3 build_wp.py`, a potem spakuj `build/rolmax-2027` do ZIP. Ścieżki w skrypcie wskazują na katalog roboczy. Przy nowej sesji ustaw `SITE` na `docs/`.
+- Uwaga: ostatnio wysłany użytkownikowi ZIP ma jeszcze cofniętą stopkę kompaktową. Przed wgraniem trzeba zbudować go od nowa.
+
+## 4. Co zostało do zrobienia (w kolejności)
+1. **Pliki CNH z Google Drive** (folder „NH_www_diler”): 3 makiety JPG, slidery, zdjęcia modułów, logo, ikony, przyciski i tabele. Użytkownik ma je wgrać jako ZIP.
+   - Podmienić tymczasowe grafiki w `assets/cnh/`. Obecne są wycięte z niskiej rozdzielczości: hero jest rozmyte, a logo odtworzone.
+   - Dokończyć **stronę 2** (Produkty, na razie tylko sekcja „Ubezpieczenie od wszelkich ryzyk”) i **stronę 3** (Portal Klienta, na razie tylko przycisk logowania).
+   - Zweryfikować przypis „Finansowanie 0%”, zwłaszcza opłatę wstępną 40% lub 30%.
+2. **Dane doradcy CNH** od użytkownika: imię i nazwisko, stanowisko i zdjęcie, do wpisania w `CNH_DORADCA`.
+3. **Motyw WP, etap 2:** przenieść podstrony na prawdziwe strony WordPressa z adresami bez `#`, zaczynając od **karty maszyny**. Potem oferta i kategorie, usługi, kontakt, CNH i używane. Maszyny jako własny typ wpisu z importem z `data.js` i `specs/*.json`. Dodać przekierowania z `seo/`.
+4. **Test na hostingu:** wgrać motyw na subdomenę testową, sprawdzić edytor Elementora (podgląd na żywo, przypinane sekcje przy przewijaniu, kategorie z animacją) i rozmiar ZIP-a (około 15 MB).
+5. **Maszyny używane:** prawdziwe ogłoszenia Rolmax (model, rok, motogodziny, cena netto lub brutto, oddział, wyposażenie, zdjęcia) w miejsce 4 przykładowych. Usunąć przy tym `demo:true` i notkę „Przykład”.
+6. **Backend** dla rezerwacji DEMO i ogłoszeń: moderacja, maile do doradcy z kopią do dyrektora, potem flota demo w czasie rzeczywistym. Opcje: A to mały backend lub pilot, B to kalendarze zasobów Google/M365, C to wtyczka WordPress. Decyzja należy do użytkownika.
+7. **Kontakt:** zdjęcia i opisy doradców, ewentualnie także działów serwisu i części.
+8. **Mapa DEMO:** potwierdzić przypisanie obszarów, które na razie obsługuje dyrektor sprzedaży (bialski, łukowski, rycki, Biała Podlaska), oraz miast Chełm i Zamość.
+9. **Elementor Pro (jeśli zostanie kupiony):** nagłówek, stopka i szablon karty maszyny w Theme Builderze.
+
+## 5. Otwarte pytania i rzeczy odrzucone
+
+**Otwarte:**
+- Czy „Używane” mają trafić do głównej wstążki albo mieć sekcję na stronie głównej? Na razie są pod „Więcej” i w stopce.
+- Jaki system poczty i kalendarza ma Rolmax (Google, M365, inny), jaka jest lista maszyn demo i na placu oraz ile trwa przygotowanie maszyny do pokazu?
+- Czy będzie Elementor Pro?
+- Napis na wstążce to „Finansowanie”, choć wytyczne NH mówią o „Finansowaniu fabrycznym”. W stopce i na liście rozwijanej zostaje pełna nazwa. Jeśli NH zgłosi uwagę, trzeba przywrócić „Finansowanie fabryczne”.
+
+**Odrzucone, nie wracać:**
+- **Kompaktowa stopka.** Wersja „jak wstążka” i wersja z kolumnami zostały odrzucone i cofnięte. Zmieniać stopkę tylko na wyraźną prośbę i najpierw pokazać podgląd.
+- **Przesunięcie logo Rolmax** do srebrnej kreski: cofnięte.
+- **Szklany nagłówek w wariancie C**, pełna szerokość (podgląd `preview-navC`): użytkownik zrezygnował. Wybrany został styl A.
+- **Ikony nad pozycjami wstążki, osobne przyciski „CZĘŚCI” i „Serwis” obok logo NH, zakładka SKLEP i zakładka Galeria w menu:** usunięte.
+- **Przycisk „Jazda próbna” i „Zapytaj o cenę”:** zastąpione przyciskiem „Pokazy DEMO”.
+- **Mapa wyłącznie z gminami:** zostaje podział na powiaty, gminy tylko dla powiatu lubelskiego, do tego wyszukiwarka miejscowości.
+- **Ogłoszenie w zamian za pozytywną opinię:** odradzone ze względu na zasady Google i prawo konsumenckie. Można jedynie neutralnie prosić o opinię po transakcji.
+- **Pobieranie plików z Google Drive przez przeglądarkę użytkownika:** użytkownik odmówił. Pliki ma dosyłać sam.
