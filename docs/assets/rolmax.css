@@ -868,7 +868,7 @@ font[style]{background:none!important;box-shadow:none!important}
 @media (max-width:700px){.hero-badge .eyebrow{letter-spacing:.14em;font-size:.62rem;white-space:nowrap}.hero-badge .eyebrow::before{display:none}}
 /* mega menu: aktywny jest tylko widoczny panel — wyjazd kursorem poza ramkę zamyka listę */
 .mega{pointer-events:none}
-.nav>li.open .mega .mega-inner{pointer-events:auto}
+.nav>li.open .mega .mega-inner,.nav>li.open .mega .cnh-dd{pointer-events:auto}
 .hero-badge .eyebrow{display:block;text-align:center;padding:0;margin:0 auto}.hero-badge .eyebrow::before,.hero-badge .eyebrow::after{display:none!important;content:none!important}
 /* ===== Przycisk „na górę” — srebrny ===== */
 .to-top{position:fixed;right:24px;bottom:24px;z-index:900;width:54px;height:54px;border-radius:50%;border:0;cursor:pointer;display:grid;place-items:center;color:var(--navy-900);
