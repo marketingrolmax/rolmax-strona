@@ -30,4 +30,5 @@ RewriteRule ^pl/maszyny/traktory/t7-heavy-duty-stage-v$ /pl/maszyny/traktory/t7-
 RewriteRule ^pl/maszyny/traktory/t7-heavy-duty$ /pl/maszyny/traktory/t7-heavy-duty-z-plm-intelligence [R=301,L]
 RewriteRule ^pl/maszyny/traktory/t6-electro-command-dynamic-command-auto-command$ /pl/maszyny/traktory/t6-electro-dynamic-auto-command-stage-v [R=301,L]
 RewriteRule ^pl/maszyny/maszyny-budowlane/miniladowarki-burtowe-kolowe-i-gasienicowe-serii-200$ /pl/maszyny/maszyny-budowlane/miniladowarki-burtowe-kolowe-i-gasienicowe-serii-300 [R=301,L]
+RewriteRule ^pl/maszyny/kombajny-zbozowe/cr-revelation-stage-v$ /pl/maszyny/kombajny-zbozowe/seria-cr [R=301,L]
 </IfModule>

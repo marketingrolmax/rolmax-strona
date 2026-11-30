@@ -69,7 +69,7 @@ Szczegóły wdrożenia poniżej.
 
 1. Na komputerze z dostępem do internetu: `pip install requests beautifulsoup4 lxml` → `python scraper/scrape_rolmax.py --check-external` (powstanie folder `out/` z danymi i wszystkimi plikami w oryginalnej jakości).
 2. Postaw WordPress na stagingu (np. `nowa.rolmax.net.pl`), zainstaluj wtyczki z pkt 3, wgraj motyw `wp-theme/rolmax-30`.
-3. Ustawienia → Bezpośrednie odnośniki → „Nazwa wpisu”. Polylang: język PL z prefiksem w URL.
+3. Ustawienia → Bezpośrednie odnośniki → „Własna struktura”: `/%postname%` (bez ukośnika na końcu, jak na starej stronie). Polylang: język PL z prefiksem w URL.
 4. `python scraper/clean_data.py` (czyści martwe linki), potem `wp rolmax import /ścieżka/do/out`, `wp rolmax nh_sync nh/nh_sync.json`, `wp rolmax blog nh/blog.json` — import maszyn, kategorii, usług, aktualności i galerii ze zdjęciami.
 5. Utwórz strony: `strony` → `o-nas`, `praca` (+ oferty pracy), `kontakt` → `order`, `support`; strona „Aktualności” jako strona wpisów.
 6. Wklej `seo/.htaccess` nad blokiem WordPressa, wgraj `seo/robots.txt`.
