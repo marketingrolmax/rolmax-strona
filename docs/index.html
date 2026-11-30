@@ -391,7 +391,7 @@ function catPage(s){ const c=catOf(s); if(!c) return home(); return `
   <p class="lead" style="margin-top:14px">${c.items.length} ${c.items.length===1?'model':'modeli'} New Holland · URL bez zmian dla Google: <code>/pl/maszyny/${c.s}</code></p>
 </div></section>
 <section class="sec" style="padding-top:60px"><div class="wrap"><div class="cat-grid">
-  ${c.items.map((it,k)=>`<a class="pcard reveal" style="transition-delay:${k*40}ms" href="#maszyna-${it.s}">${BADGE(it)}<img${PH(it)} src="${IMG(it)}" alt="New Holland ${it.n}"><b>${it.n}</b><small>${it.pw?it.pw+' · ':''}${it.new?it.t:cap(it.t)}</small></a>`).join('')}
+  ${c.items.map((it,k)=>`<a class="pcard reveal" style="transition-delay:${k*40}ms" href="#maszyna-${it.s}">${BADGE(it)}<img${PH(it)} src="${IMG(it)}" alt="New Holland ${it.n}"><b>${it.n}</b><small>${it.pw?it.pw+' · ':''}${(it.new||it.own)?it.t:cap(it.t)}</small></a>`).join('')}
 </div></div></section>`; }
 
 function allOffer(){ return `
@@ -408,7 +408,7 @@ function prodPage(s){ const [c,it]=findProd(s); if(!it) return home(); const idx
     <div class="reveal">
       <div class="eyebrow">New Holland · ${c.c}</div>
       <h1 class="display chrome-sheen" style="margin-top:14px">${it.n}</h1>
-      <p class="desc"${it.new?'':' data-nhdesc'}>${it.new?it.t:cap(it.t)+'…'}</p>${it.pw?`<p class="pw chrome">${it.pw}</p>`:''}${it.ask?'<p class="ask">Dostępność tej maszyny potwierdzi doradca Rolmax.</p>':''}
+      <p class="desc"${(it.new||it.own)?'':' data-nhdesc'}>${(it.new||it.own)?it.t:cap(it.t)+'…'}</p>${it.pw?`<p class="pw chrome">${it.pw}</p>`:''}${it.ask?'<p class="ask">Dostępność tej maszyny potwierdzi doradca Rolmax.</p>':''}
       <div class="actions"><a class="btn btn-chrome" href="#oddzialy">${it.ask?'Zapytaj o dostępność':'Zapytaj o cenę'}</a><a class="btn btn-ghost" href="#" data-drive="${it.s}">Umów pokaz DEMO</a>${it.br?`<a class="btn btn-blue" href="${it.br}" target="_blank" rel="noopener">Pobierz broszurę (PDF)</a>`:''}<a class="btn btn-ghost" href="https://agriculture.newholland.com/pl-pl/europe/uslugi-i-rozwiazania/konfigurator">Konfigurator</a><a class="btn btn-ghost" href="#usluga-finansowanie">Finansowanie</a></div>${NHX[it.s]?`<p class="nhx-jump">${NHX[it.s][0]?`<a class="more-link" href="#" data-nhgo="nhModels">${NHX[it.s][0]} ${plM(NHX[it.s][0])} do wyboru ↓</a>`:''}${NHX[it.s][1]?`<a class="more-link" href="#" data-nhgo="nhSpec">Pełna specyfikacja techniczna ↓</a>`:''}</p>`:(it.man?`<p style="margin-top:14px"><a class="more-link" href="${it.man}" target="_blank" rel="noopener">Pełna specyfikacja na stronie New Holland ↗</a></p>`:'')}
       <p style="margin-top:22px;color:var(--steel-500);font-size:.85rem">URL bez zmian: <code>/pl/maszyny/${c.s}/${it.s}</code></p>
     </div>

@@ -5,7 +5,7 @@
  */
 if ( ! defined( 'ABSPATH' ) ) exit;
 
-define( 'RX_VER', '1.1.0' );
+define( 'RX_VER', '1.2.0' );
 define( 'RX_URI', get_template_directory_uri() );
 
 require_once __DIR__ . '/inc/sections.php';

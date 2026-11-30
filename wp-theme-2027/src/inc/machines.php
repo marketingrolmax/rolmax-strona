@@ -166,6 +166,7 @@ function rx_machine_item( $post ) {
 	foreach ( array( 'new' => 'rx_new', 'pw' => 'rx_pw', 'br' => 'rx_br', 'man' => 'rx_man' ) as $k => $mk ) { if ( $v = $m( $mk ) ) $it[ $k ] = $v; }
 	if ( $m( 'rx_photo' ) || has_post_thumbnail( $post ) ) $it['photo'] = 1;
 	if ( $m( 'rx_ask' ) ) $it['ask'] = 1;
+	if ( $m( 'rx_unique' ) && empty( $it['new'] ) ) $it['own'] = 1;
 	return $it;
 }
 
@@ -235,7 +236,7 @@ function rx_import_machines( $update = false ) {
 			update_post_meta( $id, 'rx_man', $it['man'] ?? '' );
 			update_post_meta( $id, 'rx_photo', empty( $it['photo'] ) ? 0 : 1 );
 			update_post_meta( $id, 'rx_ask', empty( $it['ask'] ) ? 0 : 1 );
-			update_post_meta( $id, 'rx_unique', empty( $it['new'] ) ? 0 : 1 );
+			update_post_meta( $id, 'rx_unique', ( empty( $it['new'] ) && empty( $it['own'] ) ) ? 0 : 1 );
 		}
 	}
 	rx_machines_flush();

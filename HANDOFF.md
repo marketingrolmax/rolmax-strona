@@ -94,7 +94,9 @@ Właściciel komunikuje się po polsku, krótko i bezpośrednio. Woli od razu zo
    - Zweryfikować przypis „Finansowanie 0%”, zwłaszcza opłatę wstępną 40% lub 30%.
 2. **Dane doradcy CNH** od użytkownika: imię i nazwisko, stanowisko i zdjęcie, do wpisania w `CNH_DORADCA`.
 3. **Motyw WP, etap 2:** ✅ maszyny (karta, kategorie, oferta) — patrz sekcja 3. Dalej: usługi, blog/aktualności (`/pl/aktualnosci/…`), kontakt, CNH i używane pod prawdziwymi adresami.
-   - **SEO – treść:** ok. 50 starszych modeli ma jako opis skrót tekstu New Holland (duplikat). Napisać własne opisy Rolmax (2–3 zdania + lokalne odniesienie), jak dla nowości.
+   - **SEO – treść:** ✅ 49 starszych modeli ma własne opisy Rolmax (30.11.2026) w `nh/opisy-rolmax.json`, z polem `own:1` w `data.js`. Parametry pochodzą 1:1 z danych NH (`docs/assets/specs`, stan 08.11). Kontrola: `python3 nh/check_opisy.py`, która sprawdza, czy każda liczba występuje w danych NH. 17 maszyn spoza katalogu NH PL (zielonkowe, pługi, uprawowe) ma opisy bez liczb, do potwierdzenia z działem sprzedaży.
+   - Po zmianie opisów w istniejącym WordPressie: Wygląd → Rolmax → import z zaznaczonym „nadpisz” albo `wp rolmax maszyny --update`.
+   - Po EIMA (10.11) sprawdzić na stronie NH: T7 HD, T7 LWB, T4 F/N/V (Auto Command) i porównać z `specs`.
    - Rozważyć nazwę kategorii „Ciągniki” zamiast „Traktory” (adres `/traktory` zostaje) — „ciągnik” to częstsze wyszukiwanie.
    - Nowości z EIMA (10.11.2026): T2S, odświeżone T7 LWB/T7 HD, T4 F/N/V Auto Command, ładowarki przegubowe (Norcar) — dodać, jeśli Rolmax je sprzedaje.
 4. **Test na hostingu:** wgrać motyw na subdomenę testową, sprawdzić edytor Elementora (podgląd na żywo, przypinane sekcje przy przewijaniu, kategorie z animacją) i rozmiar ZIP-a (około 15 MB).

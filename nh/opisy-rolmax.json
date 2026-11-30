@@ -1,0 +1,199 @@
+{
+ "_info": "Własne opisy Rolmax dla modeli bez opisu (30.11.2026). Parametry wyłącznie z danych New Holland PL (docs/assets/specs/*.json, stan 08.11.2026). Wpisy z \"nh\": false – New Holland PL nie publikuje już tych maszyn, więc opis jest bez parametrów liczbowych (do potwierdzenia z działem sprzedaży). Kontrola: nh/check_opisy.py.",
+ "t8-genesis": {
+  "pw": "do 435 KM",
+  "t": "Flagowe ciągniki New Holland w dwóch modelach: T8.415 i T8.440. Napędza je silnik FPT Cursor 9 o pojemności 8,7 l, z mocą maksymalną EPM 409 i 435 KM. Do wyboru bezstopniowa przekładnia Auto Command™ albo pełny powershift Ultra Command™ 21x5, a tylny podnośnik unosi do 10 927 kg. W Rolmax skonfigurujesz T8 GENESIS™ pod swoje gospodarstwo i umówisz pokaz."
+ },
+ "t7-heavy-duty-z-plm-intelligence": {
+  "pw": "288–340 KM",
+  "t": "T7 Heavy Duty to najmocniejsze T7 z sześciocylindrowym silnikiem Nef 6,7 l: T7.290 HD, T7.315 HD i T7.340 HD o mocy maksymalnej 288–340 KM. W standardzie mają bezstopniową przekładnię Auto Command™, a w opcji wersję 50 km/h. Zbiornik paliwa 630 l i do 5 tylnych zaworów hydrauliki to zapas na długie dni w polu i ciężkie maszyny zawieszane."
+ },
+ "t7-lwb-stage-v": {
+  "pw": "190–260 KM",
+  "t": "Sześć modeli T7 z długim rozstawem osi: od T7.195 S do T7.270. Sześciocylindrowy silnik Nef 6,7 l daje 190–260 KM mocy maksymalnej, a z systemem EPM do 270 KM. Przekładnia Power Command™ z pełnym powershiftem (w modelach S w standardzie) i zbiornik paliwa do 395 l sprawdzają się przy ciężkiej uprawie i w transporcie. Doradcy Rolmax pomogą wybrać model i wyposażenie."
+ },
+ "t7-swb-stage-v": {
+  "pw": "155–200 KM",
+  "t": "T7 z krótkim rozstawem osi w pięciu modelach: T7.165 S, T7.175, T7.190, T7.210 i T7.225. Silnik Nef 6,7 l ma 155–200 KM mocy maksymalnej, a z EPM do 225 KM. Do wyboru przekładnie Range Command™, Power Command™ i bezstopniowa Auto Command™. Zwrotny ciągnik do ładowacza czołowego, prac polowych i transportu, z serwisem w każdym oddziale Rolmax."
+ },
+ "t7s-stage-v": {
+  "pw": "165–214 KM",
+  "t": "Seria T7 S to prostsze wyposażenie i mocny sześciocylindrowy silnik 6728 cm³. Do wyboru są modele T7.165 S, T7.195 S i T7.215 S o mocy maksymalnej 165, 190 i 214 KM oraz momencie obrotowym do 875 Nm. Mocniejsze wersje mają przekładnię Power Command™ 18x6, a tylny podnośnik unosi do 8647 kg."
+ },
+ "t6-methane-power": {
+  "pw": "160–175 KM",
+  "t": "T6.180 Methane Power to ciągnik na metan i biometan z sześciocylindrowym silnikiem Nef 6,7 l. Ma 160 KM mocy maksymalnej, a z EPM 175 KM. Przekładnia Dynamic Command™ 16x16 (z biegami pełzania 32x32) pozwala pracować jak klasycznym T6, przy niższej emisji i z paliwem, które gospodarstwo z biogazownią może wytwarzać samo."
+ },
+ "t6-electro-dynamic-auto-command-stage-v": {
+  "pw": "125–159 KM",
+  "t": "Sześć modeli T6 od T6.145 do T6.180, z czterocylindrowym silnikiem Nef 4,5 l albo sześciocylindrowym 6,7 l. Moc maksymalna wynosi 125–159 KM, a z EPM do 175 KM. Do wyboru przekładnie Electro Command™, Dynamic Command™ i bezstopniowa Auto Command™. Udźwig tylnego podnośnika to 5284 kg w całym zakresie, a zbiornik paliwa mieści do 263 l."
+ },
+ "t5-dynamic-command-i-auto-command": {
+  "pw": "110–140 KM",
+  "t": "T5.110, T5.120, T5.130 i T5.140 z silnikiem FPT NEF 4,5 l mają 110–140 KM mocy maksymalnej już przy 1800 obr./min. Do wyboru 8-stopniowa półautomatyczna przekładnia Dynamic Command™ albo bezstopniowa Auto Command™. Tylny podnośnik unosi 5500 kg, przedni 2250 kg, a dopuszczalna masa całkowita wynosi 8800 kg."
+ },
+ "t5-electro-command": {
+  "pw": "101–117 KM",
+  "t": "T5.100, T5.110 i T5.120 Electro Command mają czterocylindrowy silnik 3,6 l o mocy 101–117 KM i momencie obrotowym do 506 Nm. Przekładnia Electro Command™ 16x16 (z biegami pełzania 32x32) osiąga 40 km/h ECO. Tylny podnośnik unosi 5200 kg, przedni 2250 kg. To uniwersalny ciągnik do hodowli i polówki."
+ },
+ "t5-utility-stage-v": {
+  "pw": "80–117 KM",
+  "t": "T5 Utility to prosty i wytrzymały ciągnik w ośmiu wersjach, od T5.80 do T5.120 oraz T5.90S–T5.110S. Silnik 3,6 l Stage V daje 80–117 KM i do 506 Nm. Do wyboru przekładnie Dual Command™ 24x24 (z pełzającymi 40x40), elektroniczny Powershuttle 12x12 albo Synchro Shuttle™ 12x12. Częsty wybór do ładowacza i obsługi gospodarstwa."
+ },
+ "t4-f-n-v": {
+  "pw": "75–120 KM",
+  "t": "Wąskie ciągniki T4 F, N i V do sadów, winnic i plantacji, z kabiną albo ramą ROPS, a także niskie T4 FL Bassotto. Moc znamionowa w modelach od T4.80 do T4.120 wynosi 75–120 KM, a najwęższe wersje mają od 1061 mm szerokości. W standardzie jest Powershuttle 16x16, w opcji Dual Command™ do 44x16."
+ },
+ "t4-stage-v": {
+  "pw": "58–75 KM",
+  "t": "T4.55, T4.65 i T4.75 to kompaktowe ciągniki z czterocylindrowym silnikiem F5C 3,4 l o mocy 58, 65 i 75 KM. Mają przekładnię 12x12 z prędkością minimalną 0,8 km/h i zbiornik paliwa 90 l. Sprawdzą się w mniejszym gospodarstwie, przy ładowaczu i w pracach komunalnych."
+ },
+ "t4s-stage-v": {
+  "pw": "55–75 KM",
+  "t": "T4S to proste ciągniki T4.55S, T4.65S i T4.75S z trzycylindrowym silnikiem S8000 o pojemności 2930 cm³. Moc znamionowa wynosi 55–75 KM, zbiornik paliwa mieści 82 l, a maksymalna prędkość to 30 albo 40 km/h, zależnie od przekładni. Ekonomiczny wybór do podstawowych prac w gospodarstwie."
+ },
+ "t3f": {
+  "pw": "56–75 KM",
+  "t": "Kompaktowe ciągniki T3F do sadów i szklarni, w modelach T3.60F, T3.70F i T3.80F oraz w obniżonych wersjach LP. Silnik FPT S8000 2930 cm³ ma 56–75 KM. Szerokość zaczyna się od 1710 mm, tylny podnośnik unosi do 2800 kg, a hydraulika ma 3 tylne zawory."
+ },
+ "boomer-25-c-55": {
+  "pw": "24,4–57 KM",
+  "t": "Małe ciągniki BOOMER od 25 C do 55 do sadu, ogrodu, posesji i prac komunalnych. Moc wynosi od 24,4 do 57 KM, udźwig tylnego TUZ 650–1250 kg, a masa najlżejszej wersji to 655 kg. Tylny WOM 540/540E/1000 i środkowy 2000 obr./min pozwalają podpiąć kosiarkę, odśnieżarkę czy zamiatarkę."
+ },
+ "serii-th": {
+  "pw": "3,2–4,2 t",
+  "t": "Ładowarki teleskopowe New Holland TH w wersjach Plus i Elite: TH6.36, TH7.32, TH7.37, TH7.42 i TH9.35. Udźwig maksymalny wynosi 3200–4200 kg, a wysokość podnoszenia 6050–9150 mm. Silnik NEF N45 4,5 l ma do 146 KM, a przekładnia PowerShift™ 6x3 ułatwia szybką pracę przy oborze i na pryzmie."
+ },
+ "ch": {
+  "pw": "374 KM",
+  "t": "CH7.70 to kombajn crossover, który łączy cechy kombajnu klawiszowego i rotorowego — dostępny także jako CH7.70 Laterale. Silnik Cursor 9 8,7 l ma 374 KM mocy maksymalnej, a zbiornik ziarna mieści 9300 l. Współpracuje z hederami zbożowymi o szerokości 4,88–9,15 m i składanymi przystawkami do kukurydzy na 6–8 rzędów."
+ },
+ "cx7-i-cx8-stage-v": {
+  "pw": "340–460 KM",
+  "t": "Kombajny klawiszowe CX7.80, CX7.90, CX8.70, CX8.80 i CX8.90 z silnikiem FPT Cursor 9 o mocy maksymalnej 340–460 KM. Mają 5 lub 6 wytrząsaczy z regulacją prędkości Opti-Speed™ i współpracują z hederami do 10,67 m, w tym z MacDon FD2 FlexDraper®. Rolmax zapewnia serwis żniwny i części."
+ },
+ "cx5-i-cx6-stage-v": {
+  "pw": "258–340 KM",
+  "t": "CX5.80, CX5.90, CX6.80 i CX6.90 to kombajny klawiszowe dla średnich i większych gospodarstw. Silnik Nef 6,7 l albo Cursor 9 8,7 l daje 258–340 KM mocy maksymalnej. Hedery High Capacity mają 4,57–9,15 m, opcjonalnie dochodzą MacDon FD2 i D2, a zbiornik paliwa mieści 670 l na pełny dzień żniw."
+ },
+ "tc-stage-v": {
+  "pw": "175–258 KM",
+  "t": "Kombajny TC4.90, TC5.70 i TC5.90, a do pracy na stokach TC5.90 Hillside. Moc maksymalna wynosi 175–258 KM, a zbiornik ziarna mieści 5000–6400 l. Hedery High Capacity mają szerokość od 3,96 do 9,14 m. Sprawdzony i prosty w obsłudze kombajn dla rodzinnych gospodarstw, z serwisem Rolmax na miejscu."
+ },
+ "bigbaler-high-density": {
+  "pw": "bele 120×90 cm",
+  "t": "BigBaler 1290 High Density to prasa wielkogabarytowa do bel 120×90 cm o zwiększonym zagęszczeniu. Tłok wykonuje 48 suwów na minutę, podbieracz ma 2,35 m, a rotor tnący do 29 noży. Do pracy z podbieraczem Packer potrzeba minimum 210 KM na WOM, a z rotorem CropCutter™ 240 KM. Dla usługodawców i dużych gospodarstw."
+ },
+ "bigbaler-plus": {
+  "pw": "bele 80×70–120×90 cm",
+  "t": "Prasy wielkogabarytowe BigBaler Plus: 870, 890, 1270 i 1290, z podbieraczem Packer, Packer-Cutter albo rotorem CropCutter™. Robią bele 80×70, 80×90, 120×70 i 120×90 cm przy 48 suwach tłoka na minutę. Podbieracz ma 1,96–2,35 m, a wymagana moc na WOM to 109–160 KM, zależnie od wersji."
+ },
+ "roll-baler": {
+  "pw": "Ø 125 cm",
+  "t": "Roll Baler 125 to prasa zwijająca ze stałą komorą do bel o średnicy 125 cm i szerokości 122 cm. Wersja Roll Baler 125 COMBI ma zintegrowaną owijarkę z 2 ramionami. Podbieracz o szerokości 230 cm, 18 walców i 20 noży dają zwarte bele kiszonki i siana, które od razu są owinięte i gotowe do składowania."
+ },
+ "roll-belt": {
+  "pw": "Ø 90–180 cm",
+  "t": "Prasy zmiennokomorowe Roll-Belt 150 i 180 w wersjach ActiveSweep™, SuperFeed™ i CropCutter™. Robią bele szerokości 120 cm o średnicy 90–150 albo 90–180 cm, a podbieracz ma 2 m (opcjonalnie 2,3 m). Minimalne zapotrzebowanie mocy na WOM to 60–105 KM, więc pracują z ciągnikami średniej mocy."
+ },
+ "roll-bar-125": {
+  "pw": "Ø 125 cm",
+  "t": "Roll-Bar™ 125 to prosta prasa stałokomorowa do bel 1,20 m szerokości i 1,25 m średnicy. Ma podbieracz 2,00 m, 34 pręty formujące belę i do 15 noży. Wiąże sznurkiem albo siatką regulowaną od 1 do 4 warstw. To niezawodna prasa dla gospodarstwa, które samo zbiera siano, słomę i sianokiszonkę."
+ },
+ "br-100": {
+  "pw": "Ø 120–155 cm",
+  "t": "Prasy zwijające BR 100: BR120 Utility, BR150 Utility i BR155 do bel szerokości 120 cm i średnicy 120, 150 albo 155 cm. Podbieracz ma 1,72 m (opcjonalnie 2,0 m), a zespół tnący 14 noży. To prosta konstrukcja z rolkami i prętami, łatwa w obsłudze i serwisie."
+ },
+ "fr-forage-cruiser-stage-v": {
+  "pw": "476–911 KM",
+  "t": "Sieczkarnie samobieżne FR480, FR550, FR650, FR780 i FR920 z silnikami FPT Cursor 13, Cursor 16 i V20 o mocy maksymalnej 476–911 KM. Bęben tnący ma szerokość 884 mm i średnicę do 710 mm, a długość cięcia ustawia się od 4 do 33 mm, zależnie od liczby noży. Dla usługodawców i dużych gospodarstw z produkcją kiszonki."
+ },
+ "kompaktowe-ladowarki-kolowe": {
+  "pw": "58–75 KM",
+  "t": "Kompaktowe ładowarki kołowe New Holland z ramieniem Z-BAR: W50C, W60C, W70C, W80C i W80C LONG REACH, z silnikiem 3,4 l o mocy 58–75 KM. Seria obejmuje też elektryczną W40X z silnikiem napędowym 17 kW. Hydrostatyczny napęd 4x4 osiąga 20 km/h, a w wersji szybkiej 40 km/h. Wysokość sworznia sięga do 3705 mm w wersji Long Reach."
+ },
+ "ladowarki-kolowe": {
+  "pw": "142–230 KM",
+  "t": "Ładowarki kołowe W110 D, W130 D, W150 D, W170 D i W190 D z silnikami FPT NEF 4,5 l i 6,7 l o mocy maksymalnej 142–230 KM. To maszyny do przeładunku zboża, pasz i materiałów sypkich w dużym gospodarstwie, biogazowni albo na placu. Rolmax doradzi wybór łyżki i osprzętu."
+ },
+ "koparko-ladowarki": {
+  "pw": "114–121 KM",
+  "t": "Koparko-ładowarki B100 D, B110 D i B115 D z silnikiem FPT F5 3,6 l o mocy maksymalnej 114–121 KM. Do wyboru przekładnia Powershuttle albo PowerShift™, obie do 40 km/h, więc szybko przejedziesz między budowami. To uniwersalna maszyna do wykopów, przeładunku i prac w gminie."
+ },
+ "miniladowarki-burtowe-kolowe-i-gasienicowe-serii-300": {
+  "pw": "ROC 815–2045 kg",
+  "t": "Miniładowarki serii 300: kołowe L318, L320, L321, L328 i L334 oraz gąsienicowe C327, C332, C337 i C345. Mają moc 61–91 KM i znamionową wydajność roboczą (ROC) od 815 do 2045 kg przy masie roboczej 2830–4825 kg. Zwrotne i mocne, do obory, na plac i na budowę."
+ },
+ "mini-koparki-gasienicowe": {
+  "pw": "11,8–60,2 KM",
+  "t": "Mini koparki gąsienicowe New Holland od E12D do E65D, łącznie 15 modeli, w tym elektryczna E15X z akumulatorem 21,5 kWh. Moc silników wynosi od 11,8 do 60,2 KM, więc łatwo dobrać maszynę do prac przydomowych, ogrodowych i ziemnych. Rolmax pomoże wybrać model i łyżki."
+ },
+ "kosiarki-czolowe": {
+  "nh": false,
+  "t": "Kosiarki czołowe New Holland DuraDisc™ i DiscCutter™ montuje się na przednim TUZ ciągnika. W zestawie z kosiarką tylną dają dużą szerokość koszenia w jednym przejeździe. Szczegóły dostępnych wersji i szerokości roboczych potwierdzi doradca Rolmax."
+ },
+ "kosiarki-mocowane-z-tylu": {
+  "nh": false,
+  "t": "Tylne kosiarki dyskowe New Holland DuraDisc™ i DiscCutter™ mają mechaniczne zawieszenie, które prowadzi belkę tnącą po profilu łąki. Dzięki temu cięcie jest równe, a zanieczyszczenie paszy mniejsze. Dostępne wersje i szerokości robocze potwierdzi doradca Rolmax."
+ },
+ "kosiarki-ciagane": {
+  "nh": false,
+  "t": "Kosiarki ciągane DiscCutter™ C z centralnym zaczepem, z trzema wersjami spulchniacza: z palcami z PE, ze stalowymi bijakami albo z gumowymi walcami. Pozwalają dobrać kondycjonowanie do trawy albo lucerny. Dostępność i parametry konkretnych modeli potwierdzi doradca Rolmax."
+ },
+ "kosiarki-megacutter": {
+  "nh": false,
+  "t": "Kosiarki MegaCutter™ New Holland powstały z myślą o najwyższej wydajności koszenia, dla usługodawców i dużych gospodarstw z produkcją pasz. Dostępne konfiguracje i szerokości robocze potwierdzi doradca Rolmax."
+ },
+ "przetrzasacze": {
+  "nh": false,
+  "t": "Przetrząsacze ProTed™ New Holland, zawieszane na TUZ albo ciągane, równomiernie rozrzucają i przewracają pokos, przez co siano i sianokiszonka szybciej schną. Dostępne wersje i szerokości robocze potwierdzi doradca Rolmax."
+ },
+ "zgrabiarki-prorotor": {
+  "nh": false,
+  "t": "Jednowirnikowe zgrabiarki karuzelowe ProRotor™ odkładają pokos na bok, a jego szerokość ustawia się fartuchem pokosowym. To prosta i zwrotna maszyna dla mniejszych gospodarstw i trudniejszych działek. Dostępne wersje potwierdzi doradca Rolmax."
+ },
+ "zgrabiarki-prorotor-c": {
+  "nh": false,
+  "t": "Dwuwirnikowe zgrabiarki karuzelowe ProRotor™ C formują pokos centralny, idealny pod prasę lub przyczepę zbierającą. Zaczepia się je na dolnych ramionach TUZ, a do transportu składa hydraulicznie. Dostępne szerokości robocze potwierdzi doradca Rolmax."
+ },
+ "zgrabiarki-prorotor-l": {
+  "nh": false,
+  "t": "Dwuwirnikowe zgrabiarki ProRotor™ L formują jeden pokos boczny, a opcjonalnie dwa. Szerokość roboczą reguluje się hydraulicznie, co ułatwia dopasowanie pokosu do prasy albo sieczkarni. Dostępne wersje potwierdzi doradca Rolmax."
+ },
+ "zawieszane-plugi-obracalne": {
+  "nh": false,
+  "t": "Zawieszane pługi obracalne New Holland orzą w obie strony, bez rozorów i grzbietów, więc pole zostaje wyrównane. Orka ogranicza zachwaszczenie i przerywa podsiąkanie kapilarne. Liczbę korpusów i dostępne wersje potwierdzi doradca Rolmax."
+ },
+ "zawieszane-plugi-obracalne-ze-zmienna-szerokoscia-robocza": {
+  "nh": false,
+  "t": "Zawieszane pługi obracalne New Holland ze zmienną szerokością roboczą pozwalają dopasować szerokość skiby do gleby, warunków i mocy ciągnika, a to przekłada się na lepszą jakość orki i mniejsze zużycie paliwa. Dostępne wersje potwierdzi doradca Rolmax."
+ },
+ "polzawieszane-plugi-obracalne": {
+  "nh": false,
+  "t": "Półzawieszane pługi obracalne New Holland są przeznaczone do mocnych ciągników i dużych areałów, gdzie większa liczba korpusów oznacza wyższą wydajność orki. Liczbę korpusów i dostępne wersje potwierdzi doradca Rolmax."
+ },
+ "polzawieszane-plugi-obracalne-ze-zmienna-szerokoscia-robocza": {
+  "nh": false,
+  "t": "Półzawieszane pługi obracalne New Holland ze zmienną szerokością roboczą łączą dużą liczbę korpusów z regulacją szerokości skiby, dzięki czemu orkę dopasujesz do warunków. Dostępne wersje potwierdzi doradca Rolmax."
+ },
+ "kultywatory-scierniskowe": {
+  "nh": false,
+  "t": "Kultywatory ścierniskowe New Holland mieszają resztki pożniwne z glebą zaraz po żniwach. Pomaga to zatrzymać wilgoć, przyspiesza wschody samosiewów i chwastów, a w efekcie ułatwia ich zwalczanie. Dostępne szerokości robocze potwierdzi doradca Rolmax."
+ },
+ "kultywatory-uprawowe": {
+  "nh": false,
+  "t": "Kultywatory uprawowe New Holland utrzymują stałą głębokość roboczą, bo nie przenoszą na ciągnik sił zewnętrznych. Dzięki temu przygotowanie gleby pod siew jest równe na całym polu. Dostępne wersje i szerokości potwierdzi doradca Rolmax."
+ },
+ "maszyny-uprawowe-kompaktowe-brony-talerzowe-sdm-i-sdh": {
+  "nh": false,
+  "t": "Kompaktowe brony talerzowe New Holland SDM i SDH płytko mieszają resztki pożniwne z glebą i przygotowują pole do siewu, dbając o jej dobry stan i wydajność upraw. Dostępne wersje i szerokości potwierdzi doradca Rolmax."
+ },
+ "maszyny-uprawowe-glebosze-sum-i-suh": {
+  "nh": false,
+  "t": "Głębosze New Holland SUM do umiarkowanie ciężkich warunków i SUH do ciężkiej pracy rozbijają podeszwę płużną i poprawiają przepuszczalność gleby, co pomaga roślinom zbudować głęboki system korzeniowy. Dostępne wersje potwierdzi doradca Rolmax."
+ },
+ "maszyny-uprawowe-pielniki-miedzyrzedowe": {
+  "nh": false,
+  "t": "Pielniki międzyrzędowe New Holland SRC mechanicznie zwalczają chwasty w uprawach rzędowych, co pozwala ograniczyć zużycie herbicydów. Liczbę sekcji i rozstaw potwierdzi doradca Rolmax."
+ }
+}

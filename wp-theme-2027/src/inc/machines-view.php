@@ -11,7 +11,7 @@ function rx_cap( $t ) { return mb_substr( $t, 0, 1 ) . mb_strtolower( mb_substr(
 function rx_pcard( $it, $sub = true, $delay = null ) {
 	$small = '';
 	if ( $sub ) {
-		$t = ! empty( $it['new'] ) ? $it['t'] : rx_cap( (string) $it['t'] );
+		$t = ( ! empty( $it['new'] ) || ! empty( $it['own'] ) ) ? $it['t'] : rx_cap( (string) $it['t'] );
 		$small = '<small>' . esc_html( ( ! empty( $it['pw'] ) ? $it['pw'] . ' · ' : '' ) . $t ) . '</small>';
 	}
 	return sprintf( '<a class="pcard%s" %shref="%s">%s<img loading="lazy"%s src="%s" alt="New Holland %s"><b>%s</b>%s</a>',
