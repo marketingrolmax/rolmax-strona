@@ -1,0 +1,37 @@
+{
+  "$schema": "https://playground.wordpress.net/blueprint-schema.json",
+  "meta": {
+    "title": "Rolmax – podgląd strony na WordPressie",
+    "description": "Motyw rolmax-2027 (1:1 z podglądem papeiroo.github.io/rolmax) z ofertą maszyn pod adresami /pl/maszyny/…",
+    "author": "Rolmax"
+  },
+  "landingPage": "/",
+  "preferredVersions": { "php": "8.3", "wp": "latest" },
+  "features": { "networking": true },
+  "login": true,
+  "steps": [
+    {
+      "step": "setSiteOptions",
+      "options": {
+        "blogname": "Rolmax – Autoryzowany Dealer New Holland",
+        "blogdescription": "Sprzedaż, serwis i finansowanie maszyn New Holland",
+        "permalink_structure": "/%postname%",
+        "blog_public": 1,
+        "timezone_string": "Europe/Warsaw",
+        "date_format": "j F Y"
+      }
+    },
+    {
+      "step": "installTheme",
+      "themeData": {
+        "resource": "url",
+        "url": "https://raw.githubusercontent.com/marketingrolmax/rolmax-strona/main/rolmax-2027.zip"
+      },
+      "options": { "activate": true }
+    },
+    {
+      "step": "runPHP",
+      "code": "<?php require '/wordpress/wp-load.php'; do_action( 'after_switch_theme', 'twentytwentyfive', wp_get_theme() ); if ( function_exists( 'rx_import_machines' ) ) rx_import_machines( true ); flush_rewrite_rules( false );"
+    }
+  ]
+}
