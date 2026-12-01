@@ -481,24 +481,24 @@ function serwisPage(){
 </div></section>
 
 <section class="sec"><div class="wrap">
-  <div class="sec-head reveal"><div><div class="eyebrow">Zakres usług</div><h2 class="display h2 chrome" style="margin-top:14px">Co naprawiamy</h2></div>
-    <p class="lead">Od przeglądu po remont silnika — dla maszyn New Holland i innych marek.</p></div>
-  <div class="srv-grid">${SRV_SCOPE.map(c=>`<div class="pp chrome-frame reveal"><b class="chrome">${c[0]}</b><p>${c[1]}</p>${c[2]?`<a class="more-link" href="${c[2]}">${c[3]} →</a>`:''}</div>`).join('')}</div>
-</div></section>
-
-<section class="sec bg-steel"><div class="wrap">
-  <div class="sec-head reveal"><div><div class="eyebrow">Programy New Holland</div><h2 class="display h2 chrome" style="margin-top:14px">Spokój przez cały sezon</h2></div>
-    <p class="lead">Fabryczne programy serwisowe New Holland realizujemy jako autoryzowany dealer. Warunki dla Twojej maszyny przedstawi serwis lub doradca.</p></div>
-  <div class="srv-grid srv-grid4">${SRV_NH.map(c=>`<div class="pp chrome-frame reveal"><b class="chrome">${c[0]}</b><p>${c[1]}</p><a class="more-link" href="${c[2]}" target="_blank" rel="noopener">Więcej na newholland.com ↗</a></div>`).join('')}</div>
-  <p class="srv-top reveal">Infolinia New Holland Top Service: <a href="tel:0080064111111">00800 64 111 111</a></p>
-</div></section>
-
-<section class="sec"><div class="wrap">
   <div class="sec-head reveal"><div><div class="eyebrow">Punkty serwisowe</div><h2 class="display h2 chrome" style="margin-top:14px">Serwis w trzech oddziałach</h2></div>
     <p class="lead">Poniedziałek–piątek 7:00–15:00 · w żniwa 24/7</p></div>
   <div class="srv-grid srv-br">${SRV_BR.map(b=>`<div class="pp chrome-frame reveal"><b class="chrome">Serwis ${b.n}</b><p>${b.a}</p><p class="srv-h">Pon.–Pt. 7:00–15:00 · żniwa 24/7</p>
     ${b.tel.length?b.tel.map(t=>`<a class="srv-tel" href="${telHref(t)}">${IC_PHONE}${t}</a>`).join(''):`<p class="srv-todo">telefon i e-mail — do uzupełnienia</p>`}
     ${b.mail?`<a class="srv-mail" href="mailto:${b.mail}">${b.mail}</a>`:''}</div>`).join('')}</div>
+</div></section>
+
+<section class="sec bg-steel"><div class="wrap">
+  <div class="sec-head reveal"><div><div class="eyebrow">Zakres usług</div><h2 class="display h2 chrome" style="margin-top:14px">Co naprawiamy</h2></div>
+    <p class="lead">Od przeglądu po remont silnika — dla maszyn New Holland i innych marek.</p></div>
+  <div class="srv-grid">${SRV_SCOPE.map(c=>`<div class="pp chrome-frame reveal"><b class="chrome">${c[0]}</b><p>${c[1]}</p>${c[2]?`<a class="more-link" href="${c[2]}">${c[3]} →</a>`:''}</div>`).join('')}</div>
+</div></section>
+
+<section class="sec"><div class="wrap">
+  <div class="sec-head reveal"><div><div class="eyebrow">Programy New Holland</div><h2 class="display h2 chrome" style="margin-top:14px">Spokój przez cały sezon</h2></div>
+    <p class="lead">Fabryczne programy serwisowe New Holland realizujemy jako autoryzowany dealer. Warunki dla Twojej maszyny przedstawi serwis lub doradca.</p></div>
+  <div class="srv-grid srv-grid4">${SRV_NH.map(c=>`<div class="pp chrome-frame reveal"><b class="chrome">${c[0]}</b><p>${c[1]}</p><a class="more-link" href="${c[2]}" target="_blank" rel="noopener">Więcej na newholland.com ↗</a></div>`).join('')}</div>
+  <p class="srv-top reveal">Infolinia New Holland Top Service: <a href="tel:0080064111111">00800 64 111 111</a></p>
 </div></section>
 
 <section class="sec bg-steel" id="srvForm"><div class="wrap srv-formwrap">
