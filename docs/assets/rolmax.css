@@ -1662,7 +1662,7 @@ html,body{overflow-x:clip}
 .cnh .p3{font-size:10px;line-height:1.3;color:inherit;margin:0}
 /* hero + zakładki */
 .cnh-hero{position:relative;overflow:hidden;background:#3a8cc4}
-.cnh-hero>img{width:100%;aspect-ratio:1670/840;max-height:760px;min-height:340px;object-fit:cover;object-position:70% 50%}
+.cnh-hero>img{display:block;width:100%;height:auto;aspect-ratio:1921/969}
 .cnh-hero-brand{position:absolute;left:3.7%;top:6%;width:min(21.2%,360px);min-width:170px}
 .cnh-logo{display:block;width:100%;height:auto}
 .cnh-tags{margin:9% 0 0 2.5%!important;display:flex;flex-direction:column;align-items:flex-start}
@@ -1768,3 +1768,42 @@ html,body{overflow-x:clip}
   .cnh-tbl td+td+td{border-top:1px solid #d0d0d0!important}
   .cnh-tabs a{font-size:11px}
 }
+
+/* ===== CNH Capital — uzupełnienie wg makiet (01.12.2026): baner promocji, strona 2 (tabela produktów), strona 3 (portal) ===== */
+.cnh-banner{margin:clamp(20px,2.4vw,36px) 0 18px}
+.cnh-banner img{display:block;width:100%;height:auto}
+.cnh-headrow{display:flex;justify-content:space-between;align-items:flex-start;gap:24px}
+.cnh-ico{width:clamp(70px,7.6vw,147px);height:auto;flex:none;margin-top:-6px}
+.cnh-headrow .cnh-ico[src*="ikona24"]{width:clamp(60px,6.4vw,124px)}
+.cnh-h2.cnh-wide{max-width:1240px;margin-top:clamp(18px,3vw,44px)}
+.cnh-tbl2{min-width:860px;margin-top:clamp(18px,2.6vw,40px)}
+.cnh-tbl2 col.c1{width:23%}
+.cnh-tbl2 tr.cnh-q td{border:0;background:none!important;padding:0 20px 26px;white-space:normal;vertical-align:top;font-size:14px}
+.cnh-tbl2 tr.cnh-q td:first-child{padding-left:14px}
+.cnh-tbl2 th{font-weight:400;padding:16px 20px}
+.cnh-tbl2 th:first-child{font-weight:600;text-align:left;padding-left:36px}
+.cnh-tbl2 td{text-align:center;vertical-align:middle;padding:13px 16px}
+.cnh-tbl2 tbody td:first-child{text-align:left;width:auto;padding-left:10px}
+.cnh-tbl2 .cnh-chk{margin-right:12px}
+.cnh-portal .cnh-h1 a{color:#fff;text-decoration:none}
+.cnh-portal .cnh-h1 a:hover{color:darkgray}
+.cnh-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(16px,2.6vw,48px) clamp(16px,2.6vw,48px);margin-top:clamp(18px,2.4vw,34px)}
+.cnh-card{background:#fff;padding:clamp(22px,3vw,48px) clamp(20px,2.8vw,44px);min-height:clamp(150px,15vw,300px)}
+.cnh-card img{display:block;height:28px;width:auto;margin:0 0 clamp(18px,2vw,32px)}
+.cnh-card p{margin:0;max-width:24em}
+.cnh-visit{margin:clamp(28px,4vw,70px) 0 0 24px!important;font-size:18px;line-height:1.4}
+.cnh-visit b{font-weight:500}
+.cnh-cta-wrap.cnh-left{text-align:left;margin:22px 0 0 20px!important}
+@media (max-width:900px){
+  .cnh-cards{grid-template-columns:1fr 1fr}
+  .cnh-visit{margin-left:0!important}
+  .cnh-cta-wrap.cnh-left{margin-left:0!important}
+}
+@media (max-width:700px){ .cnh-tbl2 tr.cnh-q{display:none} .cnh-tbl2 tbody td:first-child{font-weight:600} .cnh-tbl2 td{text-align:left} .cnh-tbl2{margin-top:10px} }
+@media (max-width:560px){ .cnh-cards{grid-template-columns:1fr} .cnh-headrow .cnh-ico{width:56px} }
+.cnh-tbl2{table-layout:fixed}
+.cnh-tbl2 col{width:25.6%}
+.cnh-tbl2 col.c1{width:23.2%}
+.cnh-tbl2 td:nth-child(2),.cnh-tbl2 td:nth-child(3){width:auto}
+@media (max-width:700px){ .cnh-tbl2{table-layout:auto} }
+.cnh-tbl2 tr.cnh-q td{text-align:left}

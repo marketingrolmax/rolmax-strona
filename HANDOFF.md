@@ -88,10 +88,7 @@ Właściciel komunikuje się po polsku, krótko i bezpośrednio. Woli od razu zo
 - Uwaga: ostatnio wysłany użytkownikowi ZIP ma jeszcze cofniętą stopkę kompaktową. Przed wgraniem trzeba zbudować go od nowa.
 
 ## 4. Co zostało do zrobienia (w kolejności)
-1. **Pliki CNH z Google Drive** (folder „NH_www_diler”): 3 makiety JPG, slidery, zdjęcia modułów, logo, ikony, przyciski i tabele. Użytkownik ma je wgrać jako ZIP.
-   - Podmienić tymczasowe grafiki w `assets/cnh/`. Obecne są wycięte z niskiej rozdzielczości: hero jest rozmyte, a logo odtworzone.
-   - Dokończyć **stronę 2** (Produkty, na razie tylko sekcja „Ubezpieczenie od wszelkich ryzyk”) i **stronę 3** (Portal Klienta, na razie tylko przycisk logowania).
-   - Zweryfikować przypis „Finansowanie 0%”, zwłaszcza opłatę wstępną 40% lub 30%.
+1. ✅ **Pliki CNH z Google Drive** (01.12.2026): oryginalne slidery 3 stron, baner promocji, zdjęcia modułów, logo i ikony są w `assets/cnh/`. Strona 2 ma tabelę produktów („Kompleksowa oferta”), a strona 3 ma moduły portalu i przycisk w sekcji kontaktu. Przypis promocji: opłata wstępna 30%, tak jak na makiecie. Baner i przypis CNH wymienia okresowo (Poczta Dealerska) — trzeba wtedy podmienić `cnh-promocja.jpg` i tekst `.p3`.
 2. **Dane doradcy CNH** od użytkownika: imię i nazwisko, stanowisko i zdjęcie, do wpisania w `CNH_DORADCA`.
 3. **Motyw WP, etap 2:** ✅ maszyny (karta, kategorie, oferta) — patrz sekcja 3. Dalej: usługi, blog/aktualności (`/pl/aktualnosci/…`), kontakt, CNH i używane pod prawdziwymi adresami.
    - **SEO – treść:** ✅ 49 starszych modeli ma własne opisy Rolmax (30.11.2026) w `nh/opisy-rolmax.json`, z polem `own:1` w `data.js`. Parametry pochodzą 1:1 z danych NH (`docs/assets/specs`, stan 08.11). Kontrola: `python3 nh/check_opisy.py`, która sprawdza, czy każda liczba występuje w danych NH. 17 maszyn spoza katalogu NH PL (zielonkowe, pługi, uprawowe) ma opisy bez liczb, do potwierdzenia z działem sprzedaży.

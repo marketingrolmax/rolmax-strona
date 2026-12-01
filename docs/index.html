@@ -1259,23 +1259,42 @@ const cnhIco={
   at:'<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="#c4241f" stroke-width="2.2" stroke-linecap="round" d="M16 12a4 4 0 11-1.2-2.85M16 8.5V13a2.5 2.5 0 005 0v-1a9 9 0 10-3.5 7.1"/></svg>',
   globe:'<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#fff" stroke-width="1.6"><circle cx="12" cy="12" r="9.5"/><path d="M2.5 12h19M12 2.5c2.8 2.8 4 6 4 9.5s-1.2 6.7-4 9.5c-2.8-2.8-4-6-4-9.5s1.2-6.7 4-9.5zM4.2 6.8h15.6M4.2 17.2h15.6"/></svg>'
 };
-function cnhTop(cur){ return `
-<section class="cnh-hero"><img src="assets/cnh/cnh-hero.jpg" alt="Rolnik z tabletem na polu zbóż — CNH Capital">
-  <div class="cnh-hero-brand"><img class="cnh-logo" src="${CNH_LOGO}" alt="CNH Capital"><p class="cnh-tags"><span>Solidny fundament</span><span>stworzony do rozwoju</span></p></div>
-</section>
+const CNH_HERO={'cnh-finansowanie':['cnh-slider1.jpg','Rolnik z tabletem na polu zbóż'],'cnh-produkty':['cnh-slider2.jpg','Rolnik z tabletem na polu, wskaźniki 35%, 60%, 90%'],'cnh-portal':['cnh-slider3.jpg','Dłoń dotykająca ekranu tabletu']};
+function cnhTop(cur){ const h=CNH_HERO[cur]||CNH_HERO['cnh-finansowanie']; return `
+<section class="cnh-hero"><img src="assets/cnh/${h[0]}" width="1921" height="969" alt="CNH Capital — Solidny fundament stworzony do rozwoju. ${h[1]}"></section>
 <nav class="cnh-tabs" aria-label="CNH Capital">${CNH_PAGES.map(p=>`<a href="#${p[0]}"${p[0]===cur?' class="on" aria-current="page"':''}>${p[1]}</a>`).join('')}</nav>`; }
 function cnhFoot(){ return `
 <footer class="cnh-foot"><div class="cnh-foot-l"><i class="cnh-globe">${cnhIco.globe}</i><p class="p2">CNH Industrial Capital SAS Oddział w Polsce<br>ul. Grzybowska 78, 00-844 Warszawa<br>tel.: +48 22 501 82 88</p></div>
 <div class="cnh-foot-r"><img class="cnh-logo" src="${CNH_LOGO}" alt="CNH Capital"><p>Podmiotem finansującym jest CNH Industrial Capital Europe S.A.S. Spółka Akcyjna Uproszczona, Oddział w Polsce, z siedzibą w Warszawie. Szczegółowych informacji udzielają autoryzowani Dealerzy ${CNH_DEALER}.</p></div></footer>`; }
-function cnhContact(){ const d=CNH_DORADCA; return `
+function cnhContact(extra=''){ const d=CNH_DORADCA; return `
 <section class="cnh-sec cnh-grey"><div class="cnh-wrap cnh-2col">
   <div><h1 class="cnh-h1">Masz dodatkowe pytania?</h1><h2 class="cnh-h2">Aby uzyskać więcej informacji o naszej ofercie, skontaktuj się ze swoim Doradcą ds. finansowania.</h2>
-    <ul class="cnh-contact"><li><i>${cnhIco.user}</i><span><b>${d.imie}</b>${d.stanowisko?`<small>${d.stanowisko}</small>`:''}</span></li><li><i>${cnhIco.tel}</i><a href="tel:+48${d.tel.replace(/\D/g,'')}">Tel.: ${d.tel}</a></li><li><i>${cnhIco.at}</i><a href="mailto:${d.mail}">E-mail: ${d.mail}</a></li></ul></div>
+    <ul class="cnh-contact"><li><i>${cnhIco.user}</i><span><b>${d.imie}</b>${d.stanowisko?`<small>${d.stanowisko}</small>`:''}</span></li><li><i>${cnhIco.tel}</i><a href="tel:+48${d.tel.replace(/\D/g,'')}">Tel.: ${d.tel}</a></li><li><i>${cnhIco.at}</i><a href="mailto:${d.mail}">E-mail: ${d.mail}</a></li></ul>${extra}</div>
   <figure class="cnh-photo"><img src="${d.foto}" alt="Doradca ds. finansowania"></figure>
 </div></section>`; }
+const CNH_PROD=[ /* [nazwa, [treść, colspan, etykieta na telefonie]...] — 1:1 z makiety strony 2 */
+  ['Okres umowy (miesięcy)',['12 – 120',1,'Pożyczka'],['24 – 96',1,'Leasing finansowy'],['36 – 96',1,'Leasing operacyjny']],
+  ['Wpłata własna',['od 0%',2,'Pożyczka, leasing finansowy'],['0 – 45%',1,'Leasing operacyjny']],
+  ['Raty (harmonogram)',['miesięczne, kwartalne, półroczne, roczne',1,'Pożyczka'],['miesięczne',2,'Leasing finansowy i operacyjny']],
+  ['Wartość końcowa',['opcja: rata balonowa',1,'Pożyczka'],['elastycznie',2,'Leasing finansowy i operacyjny']],
+  ['Finansowanie VAT',['elastycznie',1,'Pożyczka'],['nie dotyczy',2,'Leasing finansowy i operacyjny']],
+  ['Rodzaj oprocentowania',['stałe, zmienne',3,'Wszystkie produkty']],
+  ['Waluta',['PLN, EUR',3,'Wszystkie produkty']],
+  ['Usługi dodatkowe',['ubezpieczenie, przedłużona gwarancja',3,'Wszystkie produkty']],
+  ['Koszt uzyskania przychodu',['odsetki od rat i amortyzacja',2,'Pożyczka, leasing finansowy'],['wpłata własna i raty',1,'Leasing operacyjny']]];
+const CNH_PORTAL_MOD=['Zarządzaj umowami, śledź harmonogramy spłat i sprawdzaj szczegóły w jednym miejscu.','Przeglądaj i pobieraj faktury oraz dokumenty księgowe online – szybko i wygodnie.','Składaj wnioski przez portal i generuj upoważnienia do korzystania z aktywów.','Przeglądaj korespondencję i zarządzaj powiadomieniami SMS / e-mail.','Łatwo zarządzaj dostępem i uprawnieniami pracowników przez panel administratora.','Monitoruj polisy ubezpieczeniowe i miej wszystkie najważniejsze informacje pod ręką.'];
 function cnhPage(k){
   const wrap=b=>`<div class="cnh">${cnhTop(k)}${b}${cnhFoot()}</div>`;
   if(k==='cnh-produkty') return wrap(`
+<section class="cnh-sec"><div class="cnh-wrap">
+  <div class="cnh-headrow"><h1 class="cnh-h1">Kompleksowa oferta</h1><img class="cnh-ico" src="assets/cnh/cnh-ikona-dlonie.png" width="147" height="90" alt=""></div>
+  <h2 class="cnh-h2 cnh-wide">Skorzystaj z szerokiej oferty produktów finansowych oraz ubezpieczenia, przeznaczonych dla przedsiębiorców w celu finansowania maszyn New Holland.</h2>
+  <div class="cnh-tbl-wrap"><table class="cnh-tbl cnh-tbl2">
+    <colgroup><col class="c1"><col><col><col></colgroup>
+    <thead><tr class="cnh-q"><td>Własność czy korzystanie?</td><td>Jeśli chcesz być właścicielem maszyny od pierwszego dnia umowy</td><td colspan="2">Jeśli interesuje Cię korzystanie z maszyny, z przeniesieniem prawa własności po zakończeniu umowy finansowania</td></tr>
+    <tr><th>Rozwiązanie</th><th>Pożyczka</th><th>Leasing finansowy</th><th>Leasing operacyjny</th></tr></thead>
+    <tbody>${CNH_PROD.map(r=>`<tr><td>${cnhIco.chk}${r[0]}</td>${r.slice(1).map(c=>`<td${c[1]>1?` colspan="${c[1]}"`:''} data-l="${c[2]}">${c[0]}</td>`).join('')}</tr>`).join('')}</tbody></table></div>
+</div></section>
 <section class="cnh-sec cnh-grey"><div class="cnh-wrap">
   <h1 class="cnh-h1 cnh-dark">Ubezpieczenie od wszelkich ryzyk</h1>
   <h2 class="cnh-h2">Zapewnia szeroki zakres ochrony, w przypadku wystąpienia nieprzewidzianych zdarzeń oraz uszkodzenia Twojego sprzętu.</h2>
@@ -1297,10 +1316,14 @@ function cnhPage(k){
   </div>
 </div></section>${cnhContact()}`);
   if(k==='cnh-portal') return wrap(`
-<section class="cnh-sec"><div class="cnh-wrap cnh-center">
-  <h1 class="cnh-h1">Portal Klienta CNH Capital</h1>
-  <p class="cnh-cta-wrap"><a class="cnh-cta" href="${CNH_PORTAL}" target="_blank" rel="noopener">Zaloguj się do Portalu Klienta »</a></p>
-</div></section>${cnhContact()}`);
+<section class="cnh-sec"><div class="cnh-wrap">
+  <div class="cnh-headrow"><h1 class="cnh-h1">Odkryj portal klienta dostępny 24/7</h1><img class="cnh-ico" src="assets/cnh/cnh-ikona24.png" width="124" height="114" alt=""></div>
+  <h2 class="cnh-h2 cnh-wide">Masz aktywną umowę finansowania na sprzęt i chcesz załatwić sprawnie formalności? Masz pytania dotyczące umowy?</h2>
+</div></section>
+<section class="cnh-sec cnh-grey cnh-portal"><div class="cnh-wrap">
+  <h1 class="cnh-h1"><a href="${CNH_PORTAL}" target="_blank" rel="noopener">portalklienta-cnh.fineasy.pl</a></h1>
+  <div class="cnh-cards">${CNH_PORTAL_MOD.map((t,i)=>`<div class="cnh-card"><img src="assets/cnh/cnh-portal-ikona${i+1}.png" alt=""><p>${t}</p></div>`).join('')}</div>
+</div></section>${cnhContact(`<p class="cnh-visit">Odwiedź nas pod adresem:<br><b>portalklienta-cnh.fineasy.pl</b></p><p class="cnh-cta-wrap cnh-left"><a class="cnh-cta" href="${CNH_PORTAL}" target="_blank" rel="noopener">Zaloguj się do Portalu Klienta »</a></p>`)}`);
   /* strona 1 — Finansowanie CNH Capital */
   const rows=[['Spłata do 10 lat','Wydłużony czas spłaty dopasowany do Twoich potrzeb','Niskie raty, które nie ograniczają Twoich bieżących wydatków'],
     ['Udział własny od 0%','Możliwość uruchomienia inwestycji bez konieczności angażowania środków własnych','Większa zdolność zakupowa'],
@@ -1317,9 +1340,8 @@ function cnhPage(k){
 </div></section>
 <section class="cnh-sec cnh-grey cnh-promo"><div class="cnh-wrap">
   <h1 class="cnh-h1">Zapoznaj się z naszą ofertą promocyjną</h1>
-  <div class="cnh-promo-logo"><span class="cnh-logobox"><img class="cnh-logo" src="${CNH_LOGO}" alt="CNH Capital"></span><p class="cnh-tags"><span>Solidny fundament</span><span>stworzony do rozwoju</span></p></div>
-  <div class="cnh-big"><b>Finansowanie 0%<sup>*</sup></b><span>W pakiecie nieograniczone możliwości wyboru.</span></div>
-  <p class="p3">* Finansowanie CNH Industrial Capital w formie pożyczki w PLN, dostępnej dla przedsiębiorców. Przykładowe warunki: okres umowy 24 miesiące, opłata wstępna 40%, raty miesięczne lub kwartalne, finansowanie VAT do 4 miesięcy, stała stopa procentowa, obligatoryjne ubezpieczenie CNH Capital. Przyznanie finansowania uzależnione jest m.in. od pozytywnej oceny zdolności kredytowej i ryzyka oraz spełnienia dodatkowych wymogów formalnych. Materiał ma charakter informacyjny i promocyjny i nie stanowi oferty w rozumieniu kodeksu cywilnego. Podmiotem finansującym jest CNH Industrial Capital Europe S.A.S. Spółka Akcyjna Uproszczona, Oddział w Polsce, z siedzibą w Warszawie. Szczegółowych informacji udzielają autoryzowani Dealerzy ${CNH_DEALER}.</p>
+  <figure class="cnh-banner"><img src="assets/cnh/cnh-promocja.jpg" width="1922" height="1079" loading="lazy" alt="CNH Capital — Finansowanie 0%* W pakiecie nieograniczone możliwości wyboru. Ciągnik New Holland T7 na polu"></figure>
+  <p class="p3">* Finansowanie CNH Industrial Capital w formie pożyczki w PLN, dostępnej dla przedsiębiorców. Przykładowe warunki: okres umowy 24 miesiące, opłata wstępna 30%, raty miesięczne lub kwartalne, finansowanie VAT do 4 miesięcy, stała stopa procentowa, obligatoryjne ubezpieczenie CNH Capital. Przyznanie finansowania uzależnione jest m.in. od pozytywnej oceny zdolności kredytowej i ryzyka oraz spełnienia dodatkowych wymogów formalnych. Materiał ma charakter informacyjny i promocyjny i nie stanowi oferty w rozumieniu kodeksu cywilnego. Podmiotem finansującym jest CNH Industrial Capital Europe S.A.S. Spółka Akcyjna Uproszczona, Oddział w Polsce, z siedzibą w Warszawie. Szczegółowych informacji udzielają autoryzowani Dealerzy ${CNH_DEALER}.</p>
 </div></section>
 <section class="cnh-sec"><div class="cnh-wrap">
   <h1 class="cnh-h1">Zalety naszego finansowania</h1>
