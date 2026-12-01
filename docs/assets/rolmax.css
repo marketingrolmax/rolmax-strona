@@ -1812,3 +1812,52 @@ html,body{overflow-x:clip}
 .site-header .nav-cnh .nt{line-height:1.15;display:inline-flex;align-items:center}
 .site-header .nav-cnh .nt-2l{display:inline-block;text-align:center}
 .site-header .nav>li.nav-cnh>a::after{bottom:17px!important}
+
+/* ---------- Serwis (/pl/uslugi/serwis) ---------- */
+.srv-hero{min-height:78vh}
+.srv-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
+.srv-h1{font-size:clamp(3.2rem,8vw,6.4rem);margin-top:10px}
+.srv-lead{font-size:1.2rem;max-width:60ch;margin:6px 0 26px}
+.srv-actions .btn svg{width:18px;height:18px}
+.srv-stats{background:linear-gradient(90deg,var(--navy-900),var(--navy-800));border-top:1px solid rgba(190,205,230,.18);border-bottom:1px solid rgba(190,205,230,.18)}
+.srv-stats .wrap{display:grid;grid-template-columns:repeat(4,1fr);gap:1px}
+.srv-stats .stat{background:transparent;padding:30px 18px;text-align:center}
+.srv-stats .stat span{display:block;margin-top:8px;color:var(--steel-300);font-size:.95rem}
+.srv-mobile{display:grid;grid-template-columns:1fr 1.1fr;gap:56px;align-items:center}
+.srv-steps{list-style:none;display:grid;gap:14px}
+.srv-steps li{display:flex;gap:18px;align-items:flex-start;padding:18px 22px;background:rgba(10,31,71,.55)}
+.srv-steps li>span{flex:none;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font-family:var(--ff-display);font-weight:800;font-size:1.4rem;color:var(--navy-950);background:var(--chrome-edge)}
+.srv-steps b{font-family:var(--ff-display);font-size:1.25rem;text-transform:uppercase;letter-spacing:.06em}
+.srv-steps p{color:var(--steel-300);font-size:.95rem}
+.srv-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.srv-grid4{grid-template-columns:repeat(4,1fr)}
+.srv-grid .pp{display:flex;flex-direction:column;gap:8px}
+.srv-grid .pp p{color:var(--steel-300);font-size:.96rem}
+.srv-grid .more-link{margin-top:auto;padding-top:6px}
+.srv-top{margin-top:30px;text-align:center;font-family:var(--ff-display);letter-spacing:.1em;text-transform:uppercase;color:var(--steel-300)}
+.srv-top a{color:#fff;font-weight:700}
+.srv-br .srv-h{color:var(--ice-300)!important;font-weight:600}
+.srv-tel,.srv-mail{display:flex;align-items:center;gap:10px;color:#fff;font-weight:600;font-size:1.05rem}
+.srv-tel svg{width:18px;height:18px;color:var(--ice-300)}
+.srv-mail{font-weight:400;font-size:.95rem;color:var(--ice-300);text-decoration:underline}
+.srv-todo{color:#ffd27a!important;font-style:italic}
+.srv-formwrap{display:grid;grid-template-columns:.9fr 1.1fr;gap:56px;align-items:start}
+.srv-urgent{display:flex;gap:14px;align-items:flex-start;margin-top:26px;padding:18px 20px;border-radius:14px;background:rgba(30,106,224,.18);border:1px solid rgba(156,195,255,.35)}
+.srv-urgent svg{width:24px;height:24px;flex:none;color:var(--ice-300);margin-top:2px}
+.srv-urgent a{color:#fff;font-weight:700;font-size:1.15rem}
+.srv-form{display:grid;gap:14px;padding:28px;background:rgba(6,20,48,.75)}
+.srv-form label{display:grid;gap:6px;font-size:.85rem;letter-spacing:.04em;color:var(--steel-300)}
+.srv-form input,.srv-form select,.srv-form textarea{width:100%;padding:13px 14px;border-radius:10px;border:1px solid #33507f;background:#061430;color:#fff;font:inherit;font-size:1rem}
+.srv-form input:focus,.srv-form select:focus,.srv-form textarea:focus{outline:2px solid var(--blue-400);outline-offset:1px}
+.srv-row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.srv-row3{grid-template-columns:1fr 1fr 1fr}
+.srv-file input{padding:10px}
+.srv-check{display:flex!important;grid-template-columns:none;align-items:flex-start;gap:10px!important;font-size:.85rem}
+.srv-check input{width:20px;height:20px;flex:none;margin-top:2px}
+.srv-note{font-size:.82rem;color:var(--steel-500);text-align:center}
+.srv-ok{padding:30px 10px;text-align:center}.srv-ok b{font-family:var(--ff-display);font-size:1.8rem;text-transform:uppercase;display:block;margin-bottom:10px}
+.srv-ok a{color:#fff;font-weight:700}
+.srv-faq{max-width:980px}
+@media (max-width:1100px){.srv-grid4{grid-template-columns:repeat(2,1fr)}.srv-grid{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:900px){.srv-mobile,.srv-formwrap{grid-template-columns:1fr;gap:32px}.srv-stats .wrap{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:640px){.srv-grid,.srv-grid4{grid-template-columns:1fr}.srv-row,.srv-row3{grid-template-columns:1fr}.srv-form{padding:20px}.srv-stats .stat b{font-size:2.2rem}.srv-hero{min-height:auto}}

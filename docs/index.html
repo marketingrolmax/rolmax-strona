@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800&family=Barlow:wght@400;500;600&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/rolmax.css?v=202611211530">
+<link rel="stylesheet" href="assets/rolmax.css?v=202612011400">
 </head>
 <body>
 
@@ -115,8 +115,8 @@ const BADGE = it => it.new?`<em class="badge">${it.new}</em>`:'';
 const PH = it => it.photo?' class="ph"':'';
 const SVC = [
   {s:'serwis', n:'Serwis', tag:'24/7 w żniwa', img:'assets/img/s_serwis.webp',
-   d:'Autoryzowany Serwis New Holland. Naprawy gwarancyjne i pogwarancyjne ciągników, kombajnów, pras i ładowarek — także CASE i STEYR.',
-   li:['Serwis gwarancyjny i pogwarancyjny','Naprawy u klienta — w polu','Service Plus — przedłużona ochrona','W sezonie żniwnym czynny 24/7']},
+   d:'Autoryzowany Serwis New Holland w Świdniku, Miączynie i Białce. Naprawy gwarancyjne i pogwarancyjne ciągników, kombajnów, pras i ładowarek — także CASE IH i STEYR.',
+   li:['Serwis gwarancyjny i pogwarancyjny','10 mechaników mobilnych — naprawy w polu','Gwarancja Uptime New Holland','W sezonie żniwnym czynny 24/7']},
   {s:'czesci', n:'Części', tag:'4 oddziały + sklep online', img:'assets/img/s_czesci.webp',
    d:'Oryginalne części zamienne New Holland i zamienniki do maszyn wszystkich zachodnich marek. Zakupy w oddziale, telefonicznie i online.',
    li:['Oryginalne części CNH','Zamienniki: Case, MF, Fendt, John Deere, Unia, Kverneland','Nawigacje rolnicze','Sklep: rolmax-sklep.pl']},
@@ -134,7 +134,7 @@ const BR = [
   {n:'Świdnik', a:'ul. Piasecka 208, 21-040 Świdnik', tag:'Siedziba',
    d:[['Sprzedaż maszyn','Pon.–Pt. 8:00–16:00',['81 723 69 60','606 363 398','606 815 418'],'rolmax@rolmax.net.pl'],
       ['Dział części','Pon.–Pt. 7:00–16:00 · Sob. 8:00–14:00*',['81 721 67 85','662 032 735'],'swidnik@rolmax-sklep.pl'],
-      ['Serwis','Pon.–Pt. 7:00–16:00 · żniwa 24/7',['81 723 69 54','509 497 101'],'serwis@rolmax.net.pl']]},
+      ['Serwis','Pon.–Pt. 7:00–15:00 · żniwa 24/7',['81 723 69 54','509 497 101'],'serwis@rolmax.net.pl']]},
   {n:'Miączyn', a:'Miączyn 59, 22-455 Miączyn', tag:'Oddział',
    d:[['Sprzedaż maszyn','Pon.–Pt. 8:00–16:00',['84 639 71 86','606 363 398'],'rolmax@rolmax.net.pl'],
       ['Dział części','Pon.–Pt. 7:00–16:00 · Sob. 8:00–14:00*',['84 639 71 86','513 028 188'],'miaczyn@rolmax.net.pl'],
@@ -407,7 +407,140 @@ ${NHX[it.s]?`<div id="nhx" data-s="${it.s}"><div class="wrap"><div class="nhx-lo
   <div class="cat-grid">${rel.map(x=>`<a class="pcard" href="#maszyna-${x.s}">${BADGE(x)}<img${PH(x)} src="${IMG(x)}" alt="${x.n}"><b>${x.n}</b></a>`).join('')}</div>
 </div></section>`; }
 
-function svcPage(s){ const c=SVC.find(x=>x.s===s); if(!c) return home(); return `
+/* ===== Serwis — pełna podstrona (/pl/uslugi/serwis) ===== */
+const SRV_BR = [
+  {n:'Świdnik', a:'ul. Piasecka 208, 21-040 Świdnik', tel:['81 723 69 54','509 497 101'], mail:'serwis@rolmax.net.pl'},
+  {n:'Miączyn', a:'Miączyn 59, 22-455 Miączyn', tel:['84 639 71 86','723 405 408'], mail:'miaczyn@rolmax.net.pl'},
+  {n:'Białka', a:'Białka 50c, 21-300 Radzyń Podlaski', tel:[], mail:''}
+];
+const SRV_MAIL = 'serwis@rolmax.net.pl';
+const SRV_SCOPE = [
+  ['New Holland','Autoryzowany serwis gwarancyjny i pogwarancyjny ciągników, kombajnów, pras i ładowarek New Holland. Oryginalne części CNH i dostęp do dokumentacji producenta.'],
+  ['CASE IH i STEYR','Naprawy i obsługa ciągników CASE IH i STEYR — marek z tej samej grupy CNH.'],
+  ['Inne marki','Naprawy silników, skrzyń biegów, przednich mostów, układów napędowych, paliwowych i elektrycznych w ciągnikach, prasach i kombajnach innych marek.'],
+  ['Uruchomienia maszyn','Uruchomienie i naprawa siewników, opryskiwaczy i rozrzutników — żeby maszyna od pierwszego dnia pracowała tak, jak powinna.'],
+  ['Przeglądy','Przeglądy posezonowe i przedżniwne kombajnów i ciągników. Zimą łatwiej o termin, a części zdążą dotrzeć przed sezonem.','#wpis-przeglad-posezonowy-kombajnu-i-ciagnika-checklista','Checklista przeglądu'],
+  ['Likwidacja szkód','Szkody komunikacyjne wszystkich maszyn rolniczych z bezgotówkowym rozliczeniem z ubezpieczycielem.','#usluga-likwidacja-szkod','Jak to działa']
+];
+const SRV_NH = [
+  ['Gwarancja Uptime','Rozszerzona gwarancja producenta na zasadach takich jak w pierwszym roku. Chroni inwestycję i ułatwia odsprzedaż maszyny.','https://agriculture.newholland.com/pl-pl/europe/uslugi-i-rozwiazania/serwis/gwarancja-uptime'],
+  ['Uptime Service','Zaplanowana, regularna obsługa maszyny w autoryzowanym serwisie — przeglądy w stałym rytmie i przewidywalny koszt.','https://agriculture.newholland.com/pl-pl/europe/uslugi-i-rozwiazania/serwis/uptime-service'],
+  ['Uptime Support','Wsparcie w szczycie sezonu realizowane razem z siecią dealerów, żeby maszyna stała jak najkrócej.','https://agriculture.newholland.com/pl-pl/europe/uslugi-i-rozwiazania/serwis/wsparcie-sprawnosci-dzialania'],
+  ['Intellicenter','Usługi połączone: zdalne, proaktywne wsparcie dla maszyn z łącznością New Holland.','https://agriculture.newholland.com/pl-pl/europe/uslugi-i-rozwiazania/serwis/uslugi-polaczone']
+];
+const SRV_FAQ = [
+  ['Czy przyjedziecie do maszyny w polu?','Tak. Mamy 10 mechaników mobilnych z własnymi autami serwisowymi — dojeżdżają do maszyny w polu lub w gospodarstwie. Przy poważniejszej naprawie dobieramy wyspecjalizowany zespół.'],
+  ['W jakich godzinach działa serwis?','Serwis w Świdniku, Miączynie i Białce pracuje od poniedziałku do piątku w godz. 7:00–15:00. W sezonie żniwnym jesteśmy dostępni całą dobę, 7 dni w tygodniu.'],
+  ['Czy naprawiacie maszyny innych marek niż New Holland?','Tak. Obsługujemy ciągniki CASE IH i STEYR, a w maszynach innych marek naprawiamy m.in. silniki, skrzynie biegów, mosty oraz układy napędowe, paliwowe i elektryczne.'],
+  ['Czy przegląd w autoryzowanym serwisie wpływa na gwarancję?','Regularne przeglądy w autoryzowanym serwisie New Holland z użyciem oryginalnych części pomagają zachować warunki gwarancji i wartość maszyny przy odsprzedaży.'],
+  ['Czym jest Gwarancja Uptime?','To rozszerzona gwarancja producenta New Holland, działająca na zasadach z pierwszego roku. Warunki dla konkretnej maszyny przedstawi serwis lub doradca Rolmax.'],
+  ['Jak zgłosić szkodę z ubezpieczenia?','Zadzwoń do serwisu albo wypełnij formularz i wybierz „Likwidacja szkody”. Zweryfikujemy wycenę ubezpieczyciela, skompletujemy dokumenty i rozliczymy naprawę bezgotówkowo.']
+];
+const IC_PHONE = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.9v3a2 2 0 01-2.2 2 19.8 19.8 0 01-8.6-3.1 19.5 19.5 0 01-6-6A19.8 19.8 0 012.1 4.2 2 2 0 014.1 2h3a2 2 0 012 1.7c.1.9.4 1.8.7 2.7a2 2 0 01-.5 2.1L8 9.8a16 16 0 006 6l1.3-1.3a2 2 0 012.1-.4c.9.3 1.8.6 2.7.7a2 2 0 011.7 2z"/></svg>';
+const IC_WRENCH = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14.7 6.3a4 4 0 00-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 005.4-5.4l-2.5 2.5-2.5-2.5z"/></svg>';
+const telHref = t => 'tel:+48'+t.replace(/\D/g,'');
+function srvGoForm(){ const f=document.getElementById('srvForm'); f&&f.scrollIntoView({behavior:'smooth',block:'start'}); }
+function srvSubmit(e){
+  e.preventDefault(); const f=e.target;
+  if(!f.zgoda.checked){ f.zgoda.focus(); return; }
+  const data=Object.fromEntries(new FormData(f)); delete data.zdjecia;
+  data.do=SRV_MAIL;
+  if(typeof window.rxSendService==='function'){ try{ window.rxSendService(data, f); }catch(err){} }
+  f.innerHTML=`<div class="srv-ok"><b class="chrome">Dziękujemy — zgłoszenie przyjęte</b><p>Serwis Rolmax oddzwoni na podany numer. W pilnej sprawie zadzwoń: <a href="${telHref('81 723 69 54')}">81 723 69 54</a>.</p><p class="srv-note">Podgląd: wysyłka na ${SRV_MAIL} zostanie podpięta w WordPressie.</p></div>`;
+}
+function serwisPage(){
+  const faqLd = {'@context':'https://schema.org','@type':'FAQPage',mainEntity:SRV_FAQ.map(f=>({'@type':'Question',name:f[0],acceptedAnswer:{'@type':'Answer',text:f[1]}}))};
+  return `
+<section class="hero srv-hero"><img src="assets/img/s_serwis.webp" alt="" class="srv-bg">
+  <div class="wrap" style="grid-template-columns:1fr"><div class="reveal">
+    <div class="crumbs"><a href="#home">Home</a><i>/</i>Usługi<i>/</i>Serwis</div>
+    <div class="eyebrow">Autoryzowany Serwis New Holland</div>
+    <h1 class="display chrome-sheen srv-h1">Serwis</h1>
+    <p class="srv-lead">Naprawy w warsztacie i w polu. 10 mechaników mobilnych, trzy punkty serwisowe — Świdnik, Miączyn, Białka — i serwis czynny całą dobę w żniwa.</p>
+    <div class="actions srv-actions"><button type="button" class="btn btn-chrome" onclick="srvGoForm()">${IC_WRENCH}Zgłoś serwis</button><a class="btn btn-ghost" href="${telHref('81 723 69 54')}">${IC_PHONE}81 723 69 54</a></div>
+  </div></div></section>
+<section class="srv-stats"><div class="wrap">
+  <div class="stat"><b class="chrome">10</b><span>mechaników mobilnych z własnymi autami</span></div>
+  <div class="stat"><b class="chrome">3</b><span>punkty serwisowe: Świdnik · Miączyn · Białka</span></div>
+  <div class="stat"><b class="chrome">24/7</b><span>w sezonie żniwnym</span></div>
+  <div class="stat"><b class="chrome">30</b><span>lat Rolmax na Lubelszczyźnie</span></div>
+</div></section>
+
+<section class="sec bg-steel"><div class="wrap srv-mobile">
+  <div class="reveal">
+    <div class="eyebrow">Serwis mobilny</div>
+    <h2 class="display h2 chrome" style="margin-top:14px">Przyjedziemy do maszyny</h2>
+    <p class="lead" style="margin-top:18px">Maszyna stoi w polu? Nie musisz jej ściągać do warsztatu. 10 mechaników mobilnych Rolmax ma własne auta serwisowe z narzędziami i dojeżdża tam, gdzie pracujesz. Przy poważniejszej naprawie dobieramy wyspecjalizowany zespół.</p>
+  </div>
+  <ol class="srv-steps reveal">
+    <li class="chrome-frame"><span>1</span><div><b>Zgłoszenie</b><p>Telefon do serwisu albo formularz na tej stronie — opisz maszynę i usterkę.</p></div></li>
+    <li class="chrome-frame"><span>2</span><div><b>Dobór mechanika</b><p>Ustalamy problem i wysyłamy mechanika z najbliższego punktu.</p></div></li>
+    <li class="chrome-frame"><span>3</span><div><b>Naprawa na miejscu</b><p>Mechanik naprawia maszynę w polu lub w gospodarstwie.</p></div></li>
+    <li class="chrome-frame"><span>4</span><div><b>Poważna naprawa</b><p>Dobieramy wyspecjalizowany zespół — na miejscu albo w warsztacie Rolmax.</p></div></li>
+  </ol>
+</div></section>
+
+<section class="sec"><div class="wrap">
+  <div class="sec-head reveal"><div><div class="eyebrow">Zakres usług</div><h2 class="display h2 chrome" style="margin-top:14px">Co naprawiamy</h2></div>
+    <p class="lead">Od przeglądu po remont silnika — dla maszyn New Holland i innych marek.</p></div>
+  <div class="srv-grid">${SRV_SCOPE.map(c=>`<div class="pp chrome-frame reveal"><b class="chrome">${c[0]}</b><p>${c[1]}</p>${c[2]?`<a class="more-link" href="${c[2]}">${c[3]} →</a>`:''}</div>`).join('')}</div>
+</div></section>
+
+<section class="sec bg-steel"><div class="wrap">
+  <div class="sec-head reveal"><div><div class="eyebrow">Programy New Holland</div><h2 class="display h2 chrome" style="margin-top:14px">Spokój przez cały sezon</h2></div>
+    <p class="lead">Fabryczne programy serwisowe New Holland realizujemy jako autoryzowany dealer. Warunki dla Twojej maszyny przedstawi serwis lub doradca.</p></div>
+  <div class="srv-grid srv-grid4">${SRV_NH.map(c=>`<div class="pp chrome-frame reveal"><b class="chrome">${c[0]}</b><p>${c[1]}</p><a class="more-link" href="${c[2]}" target="_blank" rel="noopener">Więcej na newholland.com ↗</a></div>`).join('')}</div>
+  <p class="srv-top reveal">Infolinia New Holland Top Service: <a href="tel:0080064111111">00800 64 111 111</a></p>
+</div></section>
+
+<section class="sec"><div class="wrap">
+  <div class="sec-head reveal"><div><div class="eyebrow">Punkty serwisowe</div><h2 class="display h2 chrome" style="margin-top:14px">Serwis w trzech oddziałach</h2></div>
+    <p class="lead">Poniedziałek–piątek 7:00–15:00 · w żniwa 24/7</p></div>
+  <div class="srv-grid srv-br">${SRV_BR.map(b=>`<div class="pp chrome-frame reveal"><b class="chrome">Serwis ${b.n}</b><p>${b.a}</p><p class="srv-h">Pon.–Pt. 7:00–15:00 · żniwa 24/7</p>
+    ${b.tel.length?b.tel.map(t=>`<a class="srv-tel" href="${telHref(t)}">${IC_PHONE}${t}</a>`).join(''):`<p class="srv-todo">telefon i e-mail — do uzupełnienia</p>`}
+    ${b.mail?`<a class="srv-mail" href="mailto:${b.mail}">${b.mail}</a>`:''}</div>`).join('')}</div>
+</div></section>
+
+<section class="sec bg-steel" id="srvForm"><div class="wrap srv-formwrap">
+  <div class="reveal">
+    <div class="eyebrow">Zgłoszenie serwisowe</div>
+    <h2 class="display h2 chrome" style="margin-top:14px">Potrzebujesz serwisu?</h2>
+    <p class="lead" style="margin-top:18px">Wypełnij formularz — serwis oddzwoni i ustali termin. Im więcej szczegółów (model, motogodziny, zdjęcie usterki), tym szybciej dobierzemy mechanika i części.</p>
+    <p class="srv-urgent">${IC_PHONE}<span>Pilna awaria w żniwa? Dzwoń od razu:<br><a href="${telHref('81 723 69 54')}">81 723 69 54</a> · <a href="${telHref('84 639 71 86')}">84 639 71 86</a></span></p>
+  </div>
+  <form class="srv-form chrome-frame reveal" onsubmit="srvSubmit(event)">
+    <div class="srv-row">
+      <label>Rodzaj zgłoszenia<select name="rodzaj" required><option value="">Wybierz…</option><option>Awaria</option><option>Przegląd</option><option>Naprawa gwarancyjna</option><option>Likwidacja szkody</option><option>Uruchomienie maszyny</option><option>Inne</option></select></label>
+      <label>Gdzie naprawa?<select name="gdzie"><option>U mnie — serwis mobilny</option><option>W warsztacie Rolmax</option><option>Nie wiem — doradźcie</option></select></label>
+    </div>
+    <div class="srv-row">
+      <label>Najbliższy oddział<select name="oddzial"><option>Świdnik</option><option>Miączyn</option><option>Białka</option><option>Nie wiem</option></select></label>
+      <label>Miejscowość (gdzie stoi maszyna)<input name="miejscowosc" placeholder="np. Piaski"></label>
+    </div>
+    <div class="srv-row srv-row3">
+      <label>Marka<select name="marka"><option>New Holland</option><option>CASE IH</option><option>STEYR</option><option>Inna</option></select></label>
+      <label>Model<input name="model" placeholder="np. T7.210" required></label>
+      <label>Rok / motogodziny<input name="mth" placeholder="np. 2019 / 4200 mth"></label>
+    </div>
+    <label>Opis usterki lub zakres prac<textarea name="opis" rows="4" placeholder="Co się dzieje z maszyną? Kody błędów, objawy, od kiedy…" required></textarea></label>
+    <label class="srv-file">Zdjęcia lub film (opcjonalnie)<input type="file" name="zdjecia" accept="image/*,video/*" multiple></label>
+    <div class="srv-row">
+      <label>Imię i nazwisko<input name="imie" autocomplete="name" required></label>
+      <label>Telefon<input name="telefon" type="tel" autocomplete="tel" required></label>
+    </div>
+    <label class="srv-check"><input type="checkbox" name="zgoda"> <span>Zgadzam się na kontakt w sprawie zgłoszenia i przetwarzanie danych przez GK Rolmax zgodnie z polityką prywatności.</span></label>
+    <button class="btn btn-chrome" style="justify-content:center">Wyślij zgłoszenie</button>
+    <p class="srv-note">Zgłoszenie trafia do serwisu: ${SRV_MAIL}</p>
+  </form>
+</div></section>
+
+<section class="sec"><div class="wrap srv-faq">
+  <div class="sec-head reveal"><div><div class="eyebrow">Pytania i odpowiedzi</div><h2 class="display h2 chrome" style="margin-top:14px">Najczęstsze pytania</h2></div></div>
+  <div class="reveal">${SRV_FAQ.map(f=>`<details class="faq"><summary>${f[0]}</summary><p>${f[1]}</p></details>`).join('')}</div>
+  <script type="application/ld+json">${JSON.stringify(faqLd)}<\/script>
+</div></section>`; }
+
+function svcPage(s){ if(s==='serwis') return serwisPage(); const c=SVC.find(x=>x.s===s); if(!c) return home(); return `
 <section class="hero" style="min-height:70vh"><img src="${c.img}" alt="" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2">
   <div class="wrap" style="grid-template-columns:1fr"><div class="reveal">
     <div class="crumbs"><a href="#home">Home</a><i>/</i>Usługi<i>/</i>${c.n}</div>
