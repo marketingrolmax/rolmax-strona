@@ -1866,3 +1866,5 @@ html,body{overflow-x:clip}
 .cta-dock a{color:transparent;transition:max-width .4s,color .2s}
 .cta-dock a:hover,.cta-dock a:focus-visible{color:#fff}
 .cta-dock a:hover,.cta-dock a:focus-visible{max-width:440px!important}
+.hero p.srv-lead{max-width:84ch;font-size:1.15rem}
+@media (max-width:640px){.hero p.srv-lead{font-size:1rem}}
