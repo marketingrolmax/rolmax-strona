@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800&family=Barlow:wght@400;500;600&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/rolmax.css?v=202612011400">
+<link rel="stylesheet" href="assets/rolmax.css?v=202612011420">
 </head>
 <body>
 
@@ -536,7 +536,7 @@ function serwisPage(){
 
 <section class="sec"><div class="wrap srv-faq">
   <div class="sec-head reveal"><div><div class="eyebrow">Pytania i odpowiedzi</div><h2 class="display h2 chrome" style="margin-top:14px">Najczęstsze pytania</h2></div></div>
-  <div class="reveal">${SRV_FAQ.map(f=>`<details class="faq"><summary>${f[0]}</summary><p>${f[1]}</p></details>`).join('')}</div>
+  <div class="srv-faq-cols reveal">${[SRV_FAQ.slice(0,3),SRV_FAQ.slice(3)].map(col=>`<div>${col.map(f=>`<details class="faq"><summary>${f[0]}</summary><p>${f[1]}</p></details>`).join('')}</div>`).join('')}</div>
   <script type="application/ld+json">${JSON.stringify(faqLd)}<\/script>
 </div></section>`; }
 
