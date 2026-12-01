@@ -113,6 +113,7 @@ Właściciel komunikuje się po polsku, krótko i bezpośrednio. Woli od razu zo
 - Napis na wstążce to „Finansowanie”, choć wytyczne NH mówią o „Finansowaniu fabrycznym”. W stopce i na liście rozwijanej zostaje pełna nazwa. Jeśli NH zgłosi uwagę, trzeba przywrócić „Finansowanie fabryczne”.
 
 **Odrzucone, nie wracać:**
+- **Elementy promujące New Holland bez potrzeby** (np. przycisk „New Holland Top Service” w stopce): strona promuje Rolmax; NH tylko tam, gdzie wymagają tego wytyczne (CNH Capital) lub status dealera (01.12.2026).
 - **Osobna karta „CR Revelation – Stage V”:** NH połączył ją z „Serią CR” → usunięta, 301 na `seria-cr` (25.11.2026).
 - **Kompaktowa stopka.** Wersja „jak wstążka” i wersja z kolumnami zostały odrzucone i cofnięte. Zmieniać stopkę tylko na wyraźną prośbę i najpierw pokazać podgląd.
 - **Przesunięcie logo Rolmax** do srebrnej kreski: cofnięte.

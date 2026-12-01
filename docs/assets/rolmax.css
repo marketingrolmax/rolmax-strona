@@ -1875,8 +1875,6 @@ html,body{overflow-x:clip}
 @media (min-width:701px){.ft-top .f-brand{width:292px;flex:none;align-items:center}} /* ten sam układ logo/pastylki/ikon co w poprzedniej stopce */
 .ft-cta{display:flex;flex-direction:column;align-items:flex-end;gap:14px}
 .ft-quick{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:8px 24px}.ft-quick a{color:#dfe7f3;font-weight:500}.ft-quick a:hover{color:#fff}
-.ft-nhts{font-size:.85rem;color:var(--steel-300);border:1px solid rgba(190,205,230,.3);border-radius:999px;padding:6px 14px;transition:.2s}
-.ft-nhts b{color:#fff}.ft-nhts:hover{border-color:rgba(190,205,230,.7)}
 .ft-grid{display:grid;grid-template-columns:1fr 1fr 2fr;gap:40px;margin-top:36px}
 .ft-col summary{list-style:none;font-family:var(--ff-display);font-size:.85rem;letter-spacing:.2em;text-transform:uppercase;color:var(--ice-300);margin-bottom:16px;font-weight:700}
 .ft-col summary::-webkit-details-marker{display:none}
