@@ -41,6 +41,7 @@ Właściciel komunikuje się po polsku, krótko i bezpośrednio. Woli od razu zo
 ### SEO
 - Plan „nic nie tracimy”: przekierowania 301 ze starych adresów, robots.txt i usunięcie martwych linków. Pliki są w `seo/` (url-map.csv, redirection-wordpress.csv, nginx-redirects.conf, robots.txt, dead-links.csv). Analiza starej strony jest w `README.md` i `data/`.
 - Porównanie oferty z katalogiem New Holland PL oraz plan bloga są w `NH-SYNC.md` i `nh/`.
+- **Porządek SEO (30.11.2026, gałąź `seo-porzadek`):** motyw ma `inc/redirects.php` – 301 tylko przy 404: `/en|de|uk/…` → `/pl/…` (stara strona miała tam polską treść = duplikaty), `/galeria/` → `/galerie/`, 35 starych galerii 2015–2018 → `/pl/galerie` (zostaje 11 galerii z `rx_kept_galleries()`), błędne linki `/strony/https://…` → adres zewnętrzny, wycofane modele od razu do następcy (bez łańcuchów). Do tego wirtualny robots.txt (sitemapa `wp-sitemap.xml`, blokada `?s=`) i `noindex` dla wyszukiwarki i 404. `seo/url-map.csv` (1173 adresy), `nginx-redirects.conf` i `redirection-wordpress.csv` dają identyczne cele – sprawdzone skryptem. Stara strona nie miała robots.txt ani sitemapy.
 - Testy na WordPressie trzeba robić na **subdomenie** z wyłączonym indeksowaniem, najlepiej z hasłem, żeby nie powstała zduplikowana treść.
 
 ### Technologia i hosting

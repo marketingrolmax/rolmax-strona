@@ -1,6 +1,10 @@
+# robots.txt dla rolmax.net.pl (wersja plikowa; bez pliku motyw generuje to samo wirtualnie)
+# Na stagingu NIE wgrywać – tam „Proś wyszukiwarki o nieindeksowanie” w Ustawienia → Czytanie.
 User-agent: *
 Disallow: /wp-admin/
 Allow: /wp-admin/admin-ajax.php
 Disallow: /*?s=
+Disallow: /search/
 
-Sitemap: https://rolmax.net.pl/sitemap_index.xml
+# Sitemapa WordPressa (motyw). Przy Yoast SEO zmienić na /sitemap_index.xml
+Sitemap: https://rolmax.net.pl/wp-sitemap.xml

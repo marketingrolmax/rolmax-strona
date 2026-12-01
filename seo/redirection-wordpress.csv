@@ -1,9 +1,10 @@
 source,target,regex,code
-^/(pl|en|de|uk)/galeria/(.*)$,/$1/galerie/$2,1,301
-^/(pl|en|de|uk)/strony/https?://(.*)$,https://$2,1,301
+^/(pl|en|de|uk)/strony/(https?):/+(.*)$,$2://$3,1,301
+^/(pl|en|de|uk)/galeri(a|e)/(agro-show-2016-new-holland-na-bednarach|biegamy-i-pomagamy|dni-otwarte-rolmax-2015|dni-otwarte-rolmax-2017|dni-otwarte-rolmax-2018|dozynki-2016|dozynki-gminy-ostrow-lubelski-2015|dozynki-powiatu-lubartowskiego-2015|dozynki-powiatu-radzynskiego-2015|dozynki-rudno-pow-parczewski-2015|fotorelacja-z-pokazow-polowych|goraca-niedziela-w-konskowoli|jagodowe-trendy-2016|jagodowe-trendy-2017|nasze-pierwsze-dni-pola-w-obrokach|rolmax-dla-sadownikow|rolmax-na-best-berries-2017|rolmax-w-agrolidze|sitno-2015|sitno-2016|sitno-2017|sitno-2018|spotkania-na-polach-demonstracyjnych-rzepaku-2017|swieto-plonow-w-gorzkowie-2017|szkolenie-polowe-unia-group|targi-agro-park-2015|targi-agro-park-2016|targi-agro-park-2017|targi-agro-park-2018|targi-agrotech-2015|targi-agrotech-2016|targi-agrotech-2017|targi-agrotech-2018|wizyta-w-fabryce-new-holland|zielone-demo-wiosna-2016)$,/pl/galerie,1,301
+^/(pl|en|de|uk)/maszyny/traktory/t7-heavy-duty(-stage-v)?$,/pl/maszyny/traktory/t7-heavy-duty-z-plm-intelligence,1,301
+^/(pl|en|de|uk)/maszyny/traktory/t6-electro-command-dynamic-command-auto-command$,/pl/maszyny/traktory/t6-electro-dynamic-auto-command-stage-v,1,301
+^/(pl|en|de|uk)/maszyny/maszyny-budowlane/miniladowarki-burtowe-kolowe-i-gasienicowe-serii-200$,/pl/maszyny/maszyny-budowlane/miniladowarki-burtowe-kolowe-i-gasienicowe-serii-300,1,301
+^/(pl|en|de|uk)/maszyny/kombajny-zbozowe/cr-revelation-stage-v$,/pl/maszyny/kombajny-zbozowe/seria-cr,1,301
+^/(pl|en|de|uk)/galeria(/.*)?$,/pl/galerie$2,1,301
+^/(en|de|uk)(/.*)?$,/pl$2,1,301
 ^/$,/pl,1,301
-/pl/maszyny/traktory/t7-heavy-duty-stage-v,/pl/maszyny/traktory/t7-heavy-duty-z-plm-intelligence,0,301
-/pl/maszyny/traktory/t7-heavy-duty,/pl/maszyny/traktory/t7-heavy-duty-z-plm-intelligence,0,301
-/pl/maszyny/traktory/t6-electro-command-dynamic-command-auto-command,/pl/maszyny/traktory/t6-electro-dynamic-auto-command-stage-v,0,301
-/pl/maszyny/maszyny-budowlane/miniladowarki-burtowe-kolowe-i-gasienicowe-serii-200,/pl/maszyny/maszyny-budowlane/miniladowarki-burtowe-kolowe-i-gasienicowe-serii-300,0,301
-/pl/maszyny/kombajny-zbozowe/cr-revelation-stage-v,/pl/maszyny/kombajny-zbozowe/seria-cr,0,301
