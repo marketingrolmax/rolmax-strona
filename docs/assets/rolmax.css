@@ -1868,3 +1868,37 @@ html,body{overflow-x:clip}
 .cta-dock a:hover,.cta-dock a:focus-visible{max-width:440px!important}
 .hero p.srv-lead{max-width:84ch;font-size:1.15rem}
 @media (max-width:640px){.hero p.srv-lead{font-size:1rem}}
+/* ===== Stopka 2027: 3 sekcje (Maszyny · Oferta · Kontakt) + pasek prawny ===== */
+.footer .chrome-line{margin-bottom:48px}
+.ft-top{display:flex;justify-content:space-between;align-items:center;gap:30px;padding-bottom:36px;border-bottom:1px solid rgba(160,185,220,.12)}
+.footer .f-brand{gap:14px}
+@media (min-width:701px){.ft-top .f-brand{width:292px;flex:none;align-items:center}} /* ten sam układ logo/pastylki/ikon co w poprzedniej stopce */
+.ft-cta{display:flex;flex-direction:column;align-items:flex-end;gap:14px}
+.ft-quick{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:8px 24px}.ft-quick a{color:#dfe7f3;font-weight:500}.ft-quick a:hover{color:#fff}
+.ft-nhts{font-size:.85rem;color:var(--steel-300);border:1px solid rgba(190,205,230,.3);border-radius:999px;padding:6px 14px;transition:.2s}
+.ft-nhts b{color:#fff}.ft-nhts:hover{border-color:rgba(190,205,230,.7)}
+.ft-grid{display:grid;grid-template-columns:1fr 1fr 2fr;gap:40px;margin-top:36px}
+.ft-col summary{list-style:none;font-family:var(--ff-display);font-size:.85rem;letter-spacing:.2em;text-transform:uppercase;color:var(--ice-300);margin-bottom:16px;font-weight:700}
+.ft-col summary::-webkit-details-marker{display:none}
+.ft-col ul{margin:0;padding:0}.ft-col li{list-style:none;margin-bottom:10px;color:var(--steel-300)}
+.ft-col a{color:var(--steel-300)}.ft-col a:hover{color:#fff}
+.ft-col ul.ft-br{display:grid;grid-template-columns:1fr 1fr;gap:16px 28px}
+.ft-br li{display:flex;flex-direction:column;gap:2px;margin:0;font-size:.88rem}
+.ft-br b{color:#fff;font-weight:600}.ft-br a{color:#dfe7f3}
+.ft-more{display:flex;gap:24px;flex-wrap:wrap;margin:18px 0 0;font-size:.9rem}.ft-more a{color:var(--ice-300)}
+.ft-legal{margin-top:40px;padding-top:20px;border-top:1px solid rgba(160,185,220,.12);display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px 24px;font-size:.82rem;color:var(--steel-300)}
+.ft-legal nav{display:flex;gap:22px;flex-wrap:wrap}.ft-legal nav a{color:var(--steel-300);text-decoration:underline;text-underline-offset:3px}.ft-legal nav a:hover{color:#fff}
+.footer .f-bottom{margin-top:14px;padding-top:0;border-top:0;font-size:.8rem}
+@media (min-width:701px){.ft-col summary{pointer-events:none}}
+@media (max-width:700px){
+  .ft-top{flex-direction:column;text-align:center}.ft-top .f-brand{align-items:center}.ft-cta{align-items:center}
+  .ft-quick{justify-content:center;gap:8px 16px;font-size:.9rem}
+  .ft-grid{grid-template-columns:1fr;gap:0;margin-top:10px}
+  .ft-col{border-bottom:1px solid rgba(160,185,220,.12)}
+  .ft-col summary{margin:0;padding:16px 0;display:flex;justify-content:space-between;cursor:pointer}
+  .ft-col summary::after{content:"+";font-size:1.1rem;letter-spacing:0}.ft-col[open] summary::after{content:"–"}
+  .ft-col ul{padding-bottom:14px}.ft-col li{font-size:.95rem}
+  .ft-more{flex-direction:column;gap:8px;padding-bottom:14px}
+  .ft-legal{flex-direction:column;align-items:center;text-align:center}.ft-legal nav{justify-content:center;gap:8px 16px}
+  .footer .f-bottom{align-items:center;text-align:center}
+}
