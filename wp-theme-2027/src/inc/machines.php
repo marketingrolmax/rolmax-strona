@@ -216,6 +216,8 @@ function rx_import_machines( $update = false ) {
 			$r = wp_insert_term( $c['c'], 'kategoria_maszyn', array( 'slug' => $c['s'] ) );
 			if ( is_wp_error( $r ) ) continue;
 			$term = get_term( $r['term_id'] );
+		} elseif ( $update && $term->name !== $c['c'] ) {
+			wp_update_term( $term->term_id, 'kategoria_maszyn', array( 'name' => $c['c'] ) ); /* zmiana nazwy, adres (slug) bez zmian */
 		}
 		if ( $update || get_term_meta( $term->term_id, 'rx_order', true ) === '' ) update_term_meta( $term->term_id, 'rx_order', $ci );
 		foreach ( $c['items'] as $ii => $it ) {
