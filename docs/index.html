@@ -1,6 +1,8 @@
 <!DOCTYPE html>
 <html lang="pl">
 <head>
+<script>/* CNH Capital: zdjęcie na górze pobierane od razu, zanim wczyta się reszta strony */
+(function(){var m={'cnh-finansowanie':1,'cnh-produkty':2,'cnh-portal':3}[location.hash.slice(1)];if(!m)return;var l=document.createElement('link');l.rel='preload';l.as='image';l.setAttribute('fetchpriority','high');l.setAttribute('imagesrcset','assets/cnh/cnh-slider'+m+'-960.webp 960w, assets/cnh/cnh-slider'+m+'.jpg 1921w');l.setAttribute('imagesizes','100vw');l.href='assets/cnh/cnh-slider'+m+'.jpg';document.head.appendChild(l);})();</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Rolmax 2027 — nowa strona (podgląd)</title>
@@ -1261,7 +1263,7 @@ const cnhIco={
 };
 const CNH_HERO={'cnh-finansowanie':['cnh-slider1.jpg','Rolnik z tabletem na polu zbóż'],'cnh-produkty':['cnh-slider2.jpg','Rolnik z tabletem na polu, wskaźniki 35%, 60%, 90%'],'cnh-portal':['cnh-slider3.jpg','Dłoń dotykająca ekranu tabletu']};
 function cnhTop(cur){ const h=CNH_HERO[cur]||CNH_HERO['cnh-finansowanie']; return `
-<section class="cnh-hero"><img src="assets/cnh/${h[0]}" width="1921" height="969" alt="CNH Capital — Solidny fundament stworzony do rozwoju. ${h[1]}"></section>
+<section class="cnh-hero"><img src="assets/cnh/${h[0]}" srcset="assets/cnh/${h[0].replace('.jpg','-960.webp')} 960w, assets/cnh/${h[0]} 1921w" sizes="100vw" width="1921" height="969" fetchpriority="high" decoding="async" alt="CNH Capital — Solidny fundament stworzony do rozwoju. ${h[1]}"></section>
 <nav class="cnh-tabs" aria-label="CNH Capital">${CNH_PAGES.map(p=>`<a href="#${p[0]}"${p[0]===cur?' class="on" aria-current="page"':''}>${p[1]}</a>`).join('')}</nav>`; }
 function cnhFoot(){ return `
 <footer class="cnh-foot"><div class="cnh-foot-l"><i class="cnh-globe">${cnhIco.globe}</i><p class="p2">CNH Industrial Capital SAS Oddział w Polsce<br>ul. Grzybowska 78, 00-844 Warszawa<br>tel.: +48 22 501 82 88</p></div>
@@ -1270,7 +1272,7 @@ function cnhContact(extra=''){ const d=CNH_DORADCA; return `
 <section class="cnh-sec cnh-grey"><div class="cnh-wrap cnh-2col">
   <div><h1 class="cnh-h1">Masz dodatkowe pytania?</h1><h2 class="cnh-h2">Aby uzyskać więcej informacji o naszej ofercie, skontaktuj się ze swoim Doradcą ds. finansowania.</h2>
     <ul class="cnh-contact"><li><i>${cnhIco.user}</i><span><b>${d.imie}</b>${d.stanowisko?`<small>${d.stanowisko}</small>`:''}</span></li><li><i>${cnhIco.tel}</i><a href="tel:+48${d.tel.replace(/\D/g,'')}">Tel.: ${d.tel}</a></li><li><i>${cnhIco.at}</i><a href="mailto:${d.mail}">E-mail: ${d.mail}</a></li></ul>${extra}</div>
-  <figure class="cnh-photo"><img src="${d.foto}" alt="Doradca ds. finansowania"></figure>
+  <figure class="cnh-photo"><img src="${d.foto}" loading="lazy" decoding="async" alt="Doradca ds. finansowania"></figure>
 </div></section>`; }
 const CNH_PROD=[ /* [nazwa, [treść, colspan, etykieta na telefonie]...] — 1:1 z makiety strony 2 */
   ['Okres umowy (miesięcy)',['12 – 120',1,'Pożyczka'],['24 – 96',1,'Leasing finansowy'],['36 – 96',1,'Leasing operacyjny']],
@@ -1336,7 +1338,7 @@ function cnhPage(k){
   <div><h1 class="cnh-h1">CNH Industrial Capital</h1><h2 class="cnh-h2">Globalny ekspert, który oferuje rozwiązania dopasowane do Twoich potrzeb</h2>
     <p>Jesteśmy zaangażowani w tworzeniu solidnych podstaw dla rozwoju Twojej działalności.</p>
     <p>Aby być bliżej Ciebie, w 2014 roku utworzyliśmy polski oddział CNH Industrial Capital Europe SAS. Oferujemy specjalistyczne usługi finansowe, w tym dopasowane do Twoich potrzeb produkty finansowe i ubezpieczeniowe, pomoc oraz doradztwo przy zakupie i użytkowaniu nowego lub używanego sprzętu, a także związanych z tym części zamiennych i usług CNH, takich jak przedłużona gwarancja oraz pakiety serwisowe.</p></div>
-  <figure class="cnh-photo"><img src="assets/cnh/cnh-handshake.jpg" alt="Uścisk dłoni — CNH Industrial Capital"></figure>
+  <figure class="cnh-photo"><img src="assets/cnh/cnh-handshake.jpg" loading="lazy" decoding="async" alt="Uścisk dłoni — CNH Industrial Capital"></figure>
 </div></section>
 <section class="cnh-sec cnh-grey cnh-promo"><div class="cnh-wrap">
   <h1 class="cnh-h1">Zapoznaj się z naszą ofertą promocyjną</h1>
