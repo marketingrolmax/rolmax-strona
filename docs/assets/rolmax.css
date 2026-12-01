@@ -1807,3 +1807,7 @@ html,body{overflow-x:clip}
 .cnh-tbl2 td:nth-child(2),.cnh-tbl2 td:nth-child(3){width:auto}
 @media (max-width:700px){ .cnh-tbl2{table-layout:auto} }
 .cnh-tbl2 tr.cnh-q td{text-align:left}
+
+/* wstążka: „Finansowanie fabryczne” (wymóg CNH) — na węższych ekranach w 2 liniach, żeby menu się mieściło */
+.site-header .nav-cnh .nt{line-height:1.15;text-align:left}
+.site-header .nav>li.nav-cnh>a::after{bottom:17px!important}
