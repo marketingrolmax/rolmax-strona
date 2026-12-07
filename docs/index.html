@@ -543,7 +543,113 @@ function serwisPage(){
   <script type="application/ld+json">${JSON.stringify(faqLd)}<\/script>
 </div></section>`; }
 
-function svcPage(s){ if(s==='serwis') return serwisPage(); const c=SVC.find(x=>x.s===s); if(!c) return home(); return `
+/* ===== Części — pełna podstrona (/pl/uslugi/czesci) ===== */
+const CZ_SHOP = 'https://www.rolmax-sklep.pl/';
+const CZ_KAT = [
+  ['Części do ciągników','Oryginalne części CNH i zamienniki do ciągników.','proba,c153.html'],
+  ['Części do kombajnów','Noże, łańcuchy, łożyska, filtry i inne części eksploatacyjne.','czesci-do-kombajnow,c29.html'],
+  ['Części do pras','Podbieracze, palce, osłony, siatki.','czesci-do-pras,c139.html'],
+  ['Części do maszyn budowlanych','Części do maszyn budowlanych New Holland.','czesci-do-maszyn-budowlanych,c206.html'],
+  ['Nawigacje rolnicze','Nawigacje i wyświetlacze do ciągników.','nawigacje-rolnicze-do-ciagnika,c161.html'],
+  ['Katalogi części i instrukcje','Katalogi części i instrukcje obsługi.','instrukcje-obslugi,c116.html']
+];
+const CZ_MARKI = [['CNH','sklep,1,oryginalne-czesci-new-holland-case-cnh'],['Kverneland','sklep,6,kverneland'],['Sparex','sklep,16,sparex'],['Akcela','sklep,12,akcela'],['Ambra','sklep,13,ambra'],['Fuchs','sklep,14,fuchs'],['Grammer','sklep,198,grammer'],['AGV','sklep,35,agv'],['Rasspe','sklep,7,rasspe'],['Bosch Rexroth','sklep,32,bosch-rexroth'],['Berner','sklep,63,berner'],['Wesem','sklep,49,wesem'],['HIFI','sklep,34,hi'],['AMA','sklep,289,ama']];
+function czGoForm(){ const f=document.getElementById('czForm'); f&&f.scrollIntoView({behavior:'smooth',block:'start'}); }
+function czSubmit(e){
+  e.preventDefault(); const f=e.target;
+  if(!f.zgoda.checked){ f.zgoda.focus(); return; }
+  const br=BR.find(b=>b.n===f.oddzial.value), dep=br&&br.d.find(x=>x[0]==='Dział części');
+  const data=Object.fromEntries(new FormData(f)); data.do=dep?dep[3]:'';
+  if(typeof window.rxSendParts==='function'){ try{ window.rxSendParts(data, f); }catch(err){} }
+  f.innerHTML=`<div class="srv-ok"><b class="chrome">Dziękujemy — zapytanie przyjęte</b><p>Dział części Rolmax odpowie na podany numer lub adres e-mail.</p><p class="srv-note">Podgląd: wysyłka do działu części wybranego oddziału zostanie podpięta w WordPressie.</p></div>`;
+}
+function czesciPage(){
+  const dep = BR.map(b=>({n:b.n, a:b.a, d:b.d.find(x=>x[0]==='Dział części')})).filter(b=>b.d);
+  return `
+<section class="hero srv-hero"><img src="assets/img/s_czesci.webp" alt="" class="srv-bg">
+  <div class="wrap" style="grid-template-columns:1fr"><div class="reveal">
+    <div class="crumbs"><a href="#home">Home</a><i>/</i>Usługi<i>/</i>Części</div>
+    <div class="eyebrow">Oryginalne części New Holland</div>
+    <h1 class="display chrome-sheen srv-h1">Części</h1>
+    <p class="srv-lead">Oryginalne części zamienne New Holland i zamienniki do maszyn wszystkich zachodnich marek, m.in. Kverneland. Zakupy w oddziale, telefonicznie i online.</p>
+    <div class="actions srv-actions"><a class="btn btn-chrome" href="${CZ_SHOP}" target="_blank" rel="noopener">Przejdź do sklepu rolmax-sklep.pl</a><button type="button" class="btn btn-ghost" onclick="czGoForm()">Zapytaj o część</button></div>
+  </div></div></section>
+<section class="srv-stats"><div class="wrap">
+  <div class="stat"><b class="chrome">4</b><span>oddziały z działem części</span></div>
+  <div class="stat"><b class="chrome">750 tys.</b><span>produktów w sklepie online</span></div>
+  <div class="stat"><b class="chrome">24/7</b><span>sklep internetowy</span></div>
+  <div class="stat"><b class="chrome">30</b><span>lat Rolmax na Lubelszczyźnie</span></div>
+</div></section>
+
+<section class="sec bg-steel"><div class="wrap">
+  <div class="sec-head reveal"><div><div class="eyebrow">Sklep internetowy</div><h2 class="display h2 chrome" style="margin-top:14px">Wybierz kategorię</h2></div>
+    <p class="lead">Kategorie prowadzą prosto do rolmax-sklep.pl.</p></div>
+  <div class="srv-grid">${CZ_KAT.map(c=>`<div class="pp chrome-frame reveal"><b class="chrome">${c[0]}</b><p>${c[1]}</p><a class="more-link" href="${CZ_SHOP+c[2]}" target="_blank" rel="noopener">Zobacz w sklepie ↗</a></div>`).join('')}</div>
+</div></section>
+
+<section class="sec"><div class="wrap srv-mobile">
+  <div class="reveal">
+    <div class="eyebrow">Jak kupić</div>
+    <h2 class="display h2 chrome" style="margin-top:14px">Trzy sposoby zakupu</h2>
+    <p class="lead" style="margin-top:18px">Wybierz to, co jest dla Ciebie najwygodniejsze. Aktualne koszty dostawy i metody płatności znajdziesz w sklepie.</p>
+    <p class="lead" style="margin-top:14px"><a class="more-link" href="${CZ_SHOP}koszty-dostawy-rolmax,p41.html" target="_blank" rel="noopener">Koszty dostawy ↗</a> &nbsp; <a class="more-link" href="${CZ_SHOP}platnosci-rolmax,p40.html" target="_blank" rel="noopener">Metody płatności ↗</a> &nbsp; <a class="more-link" href="${CZ_SHOP}zwroty-i-reklamacje,p8.html" target="_blank" rel="noopener">Reklamacje i zwroty ↗</a></p>
+  </div>
+  <ol class="srv-steps reveal">
+    <li class="chrome-frame"><span>1</span><div><b>Online</b><p>Sklep działa całą dobę. Wysyłka kurierem lub do paczkomatu, zwykle następnego dnia roboczego. Przesyłki gabarytowe: najpierw skontaktuj się z nami.</p></div></li>
+    <li class="chrome-frame"><span>2</span><div><b>W oddziale</b><p>Odbiór osobisty w oddziale, płatność gotówką lub kartą. Dział części dobierze część do Twojej maszyny.</p></div></li>
+    <li class="chrome-frame"><span>3</span><div><b>Telefonicznie</b><p>Zadzwoń do działu części w najbliższym oddziale i podaj model oraz numer części lub numer seryjny maszyny.</p></div></li>
+  </ol>
+</div></section>
+
+<section class="sec bg-steel"><div class="wrap">
+  <div class="sec-head reveal"><div><div class="eyebrow">Marki w sklepie</div><h2 class="display h2 chrome" style="margin-top:14px">Oryginał i sprawdzone zamienniki</h2></div>
+    <p class="lead">Oryginalne części CNH oraz producenci zamienników, olejów i wyposażenia. Kliknij markę, aby zobaczyć jej produkty.</p></div>
+  <div class="cz-chips reveal">${CZ_MARKI.map(m=>`<a href="${CZ_SHOP+m[1]}.html" target="_blank" rel="noopener">${m[0]}</a>`).join('')}</div>
+</div></section>
+
+<section class="sec"><div class="wrap">
+  <div class="sec-head reveal"><div><div class="eyebrow">Dział części</div><h2 class="display h2 chrome" style="margin-top:14px">Części w czterech oddziałach</h2></div>
+    <p class="lead">Zadzwoń lub wpadnij — dobierzemy część do Twojej maszyny.</p></div>
+  <div class="srv-grid srv-br cz-br">${dep.map(b=>`<div class="pp chrome-frame reveal"><b class="chrome">${b.n}</b><p>${b.a}</p><p class="srv-h">${b.d[1]}</p>
+    ${b.d[2].map(t=>`<a class="srv-tel" href="${telHref(t)}">${IC_PHONE}${t}</a>`).join('')}
+    <a class="srv-mail" href="mailto:${b.d[3]}">${b.d[3]}</a></div>`).join('')}</div>
+  <p class="srv-note reveal" style="margin-top:14px">* W okresie jesienno-zimowym, do końca lutego, dział części nie pracuje w soboty.</p>
+</div></section>
+
+<section class="sec bg-steel"><div class="wrap">
+  <div class="srv-grid" style="grid-template-columns:repeat(2,1fr)">
+    <div class="pp chrome-frame reveal"><b class="chrome">Części regenerowane REMAN</b><p>Oprócz nowych części oferujemy regenerowane. Zapytaj dział części o dostępność dla Twojej maszyny.</p><a class="more-link" href="${CZ_SHOP}" target="_blank" rel="noopener">Zobacz w sklepie ↗</a></div>
+    <div class="pp chrome-frame reveal"><b class="chrome">Warsztat lub firma? Sklep B2B</b><p>Zakupy dla firm i warsztatów w osobnym sklepie B2B.</p><a class="more-link" href="https://b2b.rolmax-sklep.pl/" target="_blank" rel="noopener">Przejdź do sklepu B2B ↗</a></div>
+  </div>
+</div></section>
+
+<section class="sec" id="czForm"><div class="wrap srv-formwrap">
+  <div class="reveal">
+    <div class="eyebrow">Zapytanie o część</div>
+    <h2 class="display h2 chrome" style="margin-top:14px">Nie możesz znaleźć części?</h2>
+    <p class="lead" style="margin-top:18px">Podaj model i numer seryjny maszyny albo numer części — dział części dobierze właściwą i odpowie.</p>
+  </div>
+  <form class="srv-form chrome-frame reveal" onsubmit="czSubmit(event)">
+    <div class="srv-row">
+      <label>Imię i nazwisko<input name="imie" autocomplete="name" required></label>
+      <label>Telefon<input name="telefon" type="tel" autocomplete="tel" required></label>
+    </div>
+    <label>E-mail<input name="email" type="email" autocomplete="email"></label>
+    <div class="srv-row">
+      <label>Marka i model maszyny<input name="model" placeholder="np. New Holland T7.210" required></label>
+      <label>Rok produkcji lub numer seryjny<input name="seria" placeholder="np. 2019"></label>
+    </div>
+    <div class="srv-row">
+      <label>Oddział odbioru<select name="oddzial">${dep.map(b=>`<option>${b.n}</option>`).join('')}</select></label>
+      <label>Numer części (jeśli znasz)<input name="numer"></label>
+    </div>
+    <label>Opis części<textarea name="opis" rows="4" placeholder="Jakiej części szukasz? Do czego, co się zepsuło…" required></textarea></label>
+    <label class="srv-check"><input type="checkbox" name="zgoda"> <span>Zgadzam się na kontakt w sprawie zapytania i przetwarzanie danych przez GK Rolmax zgodnie z polityką prywatności.</span></label>
+    <button class="btn btn-chrome" style="justify-content:center">Wyślij zapytanie</button>
+    <p class="srv-note">Zapytanie trafia do działu części wybranego oddziału.</p>
+  </form>
+</div></section>`; }
+function svcPage(s){ if(s==='serwis') return serwisPage(); if(s==='czesci') return czesciPage(); const c=SVC.find(x=>x.s===s); if(!c) return home(); return `
 <section class="hero" style="min-height:70vh"><img src="${c.img}" alt="" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2">
   <div class="wrap" style="grid-template-columns:1fr"><div class="reveal">
     <div class="crumbs"><a href="#home">Home</a><i>/</i>Usługi<i>/</i>${c.n}</div>

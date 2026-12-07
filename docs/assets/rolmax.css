@@ -1900,3 +1900,11 @@ html,body{overflow-x:clip}
   .ft-legal{flex-direction:column;align-items:center;text-align:center}.ft-legal nav{justify-content:center;gap:8px 16px}
   .footer .f-bottom{align-items:center;text-align:center}
 }
+
+/* Części: marki jako przyciski-tekst */
+.cz-chips{display:flex;flex-wrap:wrap;gap:10px}
+.cz-chips a{border:1px solid rgba(190,205,230,.35);border-radius:999px;padding:10px 20px;font-weight:600;color:#fff;transition:background .2s,color .2s}
+.cz-chips a:hover,.cz-chips a:focus-visible{background:#fff;color:var(--navy-950)}
+.cz-br{grid-template-columns:repeat(4,1fr)}
+@media (max-width:1100px){.cz-br{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:640px){.cz-br{grid-template-columns:1fr}}
