@@ -20,16 +20,21 @@ function rxRestoreHome(app){
 /* Stare linki z podglądu (#maszyna-…, #oferta…) → prawdziwe adresy. Zwraca true, gdy przekierowuje. */
 function rxGo(){
   const h0=location.hash.slice(1); let go='';
+  if(/^(usluga-|kontakt$|aktualnosci$|galeria$)/.test(h0)&&RXWP.urls&&RXWP.urls[h0]){ location.replace(RXWP.urls[h0]); return true; }
   if(/^maszyna-/.test(h0)) go=MU(h0.slice(8)); else if(h0==='oferta') go=CU(''); else if(/^oferta-/.test(h0)&&h0!=='oferta-home') go=CU(h0.slice(7));
   if(go&&go.indexOf('#')<0){ location.replace(go); return true; }
   return false;
 }
+/* Linki dorysowane przez JavaScript (menu, kafelki) też dostają prawdziwe adresy. */
+function rxFixLinks(root){ (root||document).querySelectorAll('a[href^="#"]').forEach(a=>{ const u=RXWP.urls&&RXWP.urls[a.getAttribute('href').slice(1)]; if(u) a.setAttribute('href',u); }); }
 function rxBoot(){
   if(rxGo()) return;
+  new MutationObserver(()=>{ clearTimeout(window.__rxl); window.__rxl=setTimeout(()=>rxFixLinks(),30); }).observe(document.body,{childList:true,subtree:true});
+  setTimeout(()=>rxFixLinks(),0);
   const app=$('#app'); window.RX_HOME=app.innerHTML; rxHydrate(app);
   const h=location.hash.slice(1);
   if(RXWP.front){ if(!h||h==='home'||document.getElementById(h)){ app.dataset.view='home'; mountHome(); animate(); } }
-  else { app.dataset.view='wp'; mountHome(); animate(); if(document.getElementById('nhx')) mountNhx(); }
+  else { app.dataset.view='wp'; mountHome(); animate(); if(document.getElementById('nhx')) mountNhx(); if(document.querySelector('[data-rx-view="kontakt"]')) mountContact(); }
   if(document.body.classList.contains('rx-oferta')) document.querySelectorAll('[data-mega="oferta"]').forEach(li=>li.classList.add('is-active'));
 }
 /* Poza stroną główną linki z # (podstrony projektu) prowadzą na stronę główną z tą kotwicą. */

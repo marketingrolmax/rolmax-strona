@@ -163,6 +163,8 @@ def main():
     foot_html = must(foot_html, '<a href="mailto:rolmax@rolmax.net.pl">rolmax@rolmax.net.pl</a><a href="#oddzialy">Wszystkie',
                      "<?php $rx_ml = rx_mod( 'rx_mail', 'rolmax@rolmax.net.pl' ); ?><a href=\"mailto:<?php echo esc_attr( $rx_ml ); ?>\"><?php echo esc_html( $rx_ml ); ?></a><a href=\"#oddzialy\">Wszystkie")
     desc = re.search(r'<meta name="description" content="([^"]*)"', html).group(1)
+    head_html = "<?php ob_start(); ?>\n" + head_html + "<?php echo rx_links( ob_get_clean() ); ?>\n"
+    foot_html = "<?php ob_start(); ?>" + foot_html + "<?php echo rx_links( ob_get_clean() ); ?>"
     header = ("<?php if ( ! defined( 'ABSPATH' ) ) exit; ?><!doctype html>\n<html <?php language_attributes(); ?>>\n<head>\n"
               "<meta charset=\"<?php bloginfo( 'charset' ); ?>\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n"
               "<?php if ( is_front_page() ) : ?><meta name=\"description\" content=\"" + desc + "\"><?php endif; ?>\n"

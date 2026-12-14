@@ -5,7 +5,7 @@
  */
 if ( ! defined( 'ABSPATH' ) ) exit;
 
-define( 'RX_VER', '1.2.0' );
+define( 'RX_VER', '1.3.0' );
 define( 'RX_URI', get_template_directory_uri() );
 
 require_once __DIR__ . '/inc/sections.php';
@@ -16,6 +16,9 @@ require_once __DIR__ . '/inc/machines.php';
 require_once __DIR__ . '/inc/machines-view.php';
 require_once __DIR__ . '/inc/seo.php';
 require_once __DIR__ . '/inc/redirects.php';
+require_once __DIR__ . '/inc/home.php';
+require_once __DIR__ . '/inc/linki.php';
+require_once __DIR__ . '/inc/tresci.php';
 
 add_action( 'after_setup_theme', function () {
 	add_theme_support( 'title-tag' );
@@ -35,7 +38,8 @@ add_action( 'wp_enqueue_scripts', function () {
 	wp_register_script( 'rx-data', RX_URI . '/js/data.js', array(), RX_VER, true );
 	wp_add_inline_script( 'rx-data', 'window.RXT=' . wp_json_encode( trailingslashit( RX_URI ) ) . ';window.RXWP=' . wp_json_encode( array(
 		'front' => is_front_page() ? 1 : 0,
-		'home'  => home_url( '/' ),
+		'home'  => rx_home(),
+		'urls'  => rx_url_map(),
 		'jub'   => get_theme_mod( 'rx_jub_date', '2027-02-24T00:00:00+01:00' ),
 		'offer' => rx_mb_url(),
 	) ) . ';', 'before' );

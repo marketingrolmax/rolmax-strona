@@ -6,27 +6,10 @@
  *
  * 1. /en, /de, /uk → /pl (stare wersje językowe miały polską treść = duplikaty).
  * 2. /pl/galeria/… → /pl/galerie/… (martwe linki starej strony).
- * 3. Stare galerie spoza rx_kept_galleries() → /pl/galerie (lista galerii).
+ * 3. Stare galerie są przeniesione w całości (inc/tresci.php), więc nie wymagają przekierowań.
  * 4. /pl/strony/https://… → pełny adres zewnętrzny (błędny link w menu starej strony).
  */
 if ( ! defined( 'ABSPATH' ) ) exit;
-
-/** Galerie, które przenosimy na nową stronę (slugi). Pozostałe stare galerie → 301 na listę galerii. */
-function rx_kept_galleries() {
-	return apply_filters( 'rx_kept_galleries', array(
-		'agropark-lublin-2023',
-		'dni-otwarte-rolmax-2019',
-		'dni-otwarte-rudnik-2023',
-		'jagodowe-trendy-2019',
-		'pokazy-polowe-widnik-2024',
-		'rolmax-na-best-berries-2018',
-		'sitno-2022',
-		'sitno-2023',
-		'targi-agro-park-2019',
-		'targi-agrotech-2019',
-		'targi-rolnicze-agro-park-2024',
-	) );
-}
 
 /** Stara ścieżka (bez „/” na początku i końcu) → nowy adres albo null. */
 function rx_legacy_target( $path ) {
@@ -52,11 +35,9 @@ function rx_legacy_target( $path ) {
 		$changed = true;
 	}
 
-	/* 3. Stara galeria spoza listy → lista galerii. */
-	if ( preg_match( '#^pl/galerie/([^/]+)$#', $path, $m ) && ! in_array( $m[1], rx_kept_galleries(), true ) ) {
-		$path    = 'pl/galerie';
-		$changed = true;
-	}
+	/* Adresy, które na starej stronie pokazywały tylko listę (usunięty wpis lub galeria) → lista, jednym krokiem. */
+	$gone = array( 'pl/aktualnosci/akcja-promocyjna-padziernik-2026', 'pl/aktualnosci/posezonowe-czyszczenie-magazynw', 'pl/aktualnosci/wigilia-2020', 'pl/galerie/dni-otwarte-rolmax-2018' );
+	if ( in_array( $path, $gone, true ) ) return home_url( '/' . dirname( $path ) );
 
 	/* Wycofany model maszyny → następca (od razu, bez drugiego przekierowania). */
 	if ( function_exists( 'rx_mb' ) && strpos( $path, rx_mb() . '/' ) === 0 ) {

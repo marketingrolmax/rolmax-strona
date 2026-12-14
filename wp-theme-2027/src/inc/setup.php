@@ -41,7 +41,7 @@ function rx_create_home_page( $force = false ) {
 
 	$id = wp_insert_post( array(
 		'post_title'   => 'Strona główna Rolmax',
-		'post_name'    => 'strona-glowna',
+		'post_name'    => 'pl',
 		'post_type'    => 'page',
 		'post_status'  => 'publish',
 		'post_content' => '<!-- Strona główna Rolmax: edytuj w Elementorze. Bez Elementora motyw pokazuje sekcje domyślne. -->',
@@ -61,7 +61,11 @@ function rx_create_home_page( $force = false ) {
 	return $id;
 }
 
-add_action( 'after_switch_theme', function () { rx_create_home_page(); } );
+add_action( 'after_switch_theme', function () {
+	$id = rx_create_home_page();
+	if ( $id && get_post_field( 'post_name', $id ) === 'strona-glowna' ) wp_update_post( array( 'ID' => $id, 'post_name' => 'pl' ) ); // starsza instalacja
+} );
+add_action( 'after_switch_theme', function () { rx_import_tresci(); }, 30 );
 
 /* Wygląd → Rolmax: status i przycisk do odtworzenia strony głównej. */
 add_action( 'admin_menu', function () {

@@ -16,3 +16,20 @@
 .rx-article img{max-width:100%;height:auto;border-radius:12px}
 .rx-card{margin-bottom:18px}
 .rx-card a{color:inherit}
+/* Treści przeniesione ze starej strony */
+.rx-h3{font-size:1.25rem;line-height:1.25;margin:.4em 0}
+.rx .display.rx-h1-long{font-size:clamp(2rem,4.2vw,3.6rem);max-width:24ch;overflow-wrap:anywhere}
+.rx-pages{display:flex;flex-wrap:wrap;gap:8px;margin-top:36px}
+.rx-gals{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:20px}
+.rx-gal-card{display:block;padding:12px;border-radius:16px;color:inherit}
+.rx-gal-card img,.rx-photos img{width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;border-radius:10px;display:block}
+.rx-photos{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px}
+.rx-links{max-width:860px;line-height:2;color:var(--ink-200,#c9d3e3)}
+.rx-links a{color:inherit;text-decoration:underline}
+.rx-article table{display:block;overflow-x:auto;border-collapse:collapse}
+.rx-article td,.rx-article th{border:1px solid rgba(255,255,255,.18);padding:6px 10px}
+.rx-article iframe{width:100%;max-width:860px;aspect-ratio:16/9;height:auto;border:0;border-radius:12px}
+.rx-article ul,.rx-article ol{padding-left:1.3em}
+.rx-sub{display:flex;flex-wrap:wrap;gap:10px;margin:28px 0 0}
+.rx .dept a.btn-chrome{color:var(--navy-950,#020713)}
+.rx ul.rx-links{padding-left:1.3em;list-style:disc}

@@ -41,7 +41,7 @@ Właściciel komunikuje się po polsku, krótko i bezpośrednio. Woli od razu zo
 ### SEO
 - Plan „nic nie tracimy”: przekierowania 301 ze starych adresów, robots.txt i usunięcie martwych linków. Pliki są w `seo/` (url-map.csv, redirection-wordpress.csv, nginx-redirects.conf, robots.txt, dead-links.csv). Analiza starej strony jest w `README.md` i `data/`.
 - Porównanie oferty z katalogiem New Holland PL oraz plan bloga są w `NH-SYNC.md` i `nh/`.
-- **Porządek SEO (30.11.2026, gałąź `seo-porzadek`):** motyw ma `inc/redirects.php` – 301 tylko przy 404: `/en|de|uk/…` → `/pl/…` (stara strona miała tam polską treść = duplikaty), `/galeria/` → `/galerie/`, 35 starych galerii 2015–2018 → `/pl/galerie` (zostaje 11 galerii z `rx_kept_galleries()`), błędne linki `/strony/https://…` → adres zewnętrzny, wycofane modele od razu do następcy (bez łańcuchów). Do tego wirtualny robots.txt (sitemapa `wp-sitemap.xml`, blokada `?s=`) i `noindex` dla wyszukiwarki i 404. `seo/url-map.csv` (1173 adresy), `nginx-redirects.conf` i `redirection-wordpress.csv` dają identyczne cele – sprawdzone skryptem. Stara strona nie miała robots.txt ani sitemapy.
+- **Porządek SEO (30.11.2026, gałąź `seo-porzadek`):** motyw ma `inc/redirects.php` – 301 tylko przy 404: `/en|de|uk/…` → `/pl/…` (stara strona miała tam polską treść = duplikaty), `/galeria/` → `/galerie/`, galerie przeniesione w całości (etap 3), błędne linki `/strony/https://…` → adres zewnętrzny, wycofane modele od razu do następcy (bez łańcuchów). Do tego wirtualny robots.txt (sitemapa `wp-sitemap.xml`, blokada `?s=`) i `noindex` dla wyszukiwarki i 404. `seo/url-map.csv` (1173 adresy), `nginx-redirects.conf` i `redirection-wordpress.csv` dają identyczne cele – sprawdzone skryptem. Stara strona nie miała robots.txt ani sitemapy.
 - Testy na WordPressie trzeba robić na **subdomenie** z wyłączonym indeksowaniem, najlepiej z hasłem, żeby nie powstała zduplikowana treść.
 
 ### Technologia i hosting
@@ -87,6 +87,15 @@ Właściciel komunikuje się po polsku, krótko i bezpośrednio. Woli od razu zo
 - 301 dla modeli wycofanych przez NH: `rx_retired()` w `inc/machines.php` (działa bez wtyczki) + pliki w `seo/`.
 - Test (lokalny WP 7.3 + SQLite, bez Elementora): wszystkie 64 stare adresy `/pl/maszyny/…` z `seo/url-map.csv` dają 200 albo 301, brak błędów PHP i JS, widok 1536/390 px jak w SPA.
 - Uwaga: ostatnio wysłany użytkownikowi ZIP ma jeszcze cofniętą stopkę kompaktową. Przed wgraniem trzeba zbudować go od nowa.
+
+## Etap 3 (14.12.2026, gałąź `etap3-tresci`): adresy i treści ze starej strony
+- Strona główna pod `/pl`, `/` daje jedno 301 (`inc/home.php`). Linki `#…` zamieniane na prawdziwe adresy (`inc/linki.php`).
+- Usługi, kontakt, O nas, Praca, aktualności (`rx_news`) i galerie (`rx_gal`) mają własne adresy 1:1 ze starą stroną (`inc/tresci.php`, parser w `inc/tresci-parser.php`). Migawka treści: `data/tresci.json`, importuje się przy włączeniu motywu.
+- Widoki serwisu, części i kontaktu generuje z `docs/` skrypt `prerender.py` (do `src/widoki/`) – uruchomić po każdej zmianie tych widoków, przed `build_wp.py`.
+- **Przed przełączeniem domeny (stara strona musi jeszcze działać):** Wygląd → „Rolmax: stara strona” → 1. pobierz aktualne treści, 2. pobierz zdjęcia i pliki (można przerwać i wznowić). WP-CLI: `wp rolmax tresci`, potem `wp rolmax zdjecia`. Po przełączeniu domeny starych plików nie da się już pobrać.
+- Jedno źródło przekierowań: motyw obsługuje je sam; `seo/.htaccess` / `nginx-redirects.conf` to wariant na serwerze (te same cele).
+- Sprawdzone lokalnie (WP + SQLite, bez Elementora): 1173 adresy z `url-map.csv` → 200 albo jedno 301. Nie sprawdzone: hosting, Elementor, PageSpeed, pełne pobranie zdjęć.
+- Nadal pod `#`: blog, promocje, Używane, CNH, polityki. Formularze niczego nie wysyłają; brak GA4/Ads i zgód.
 
 ## 4. Co zostało do zrobienia (w kolejności)
 1. ✅ **Pliki CNH z Google Drive** (01.12.2026): oryginalne slidery 3 stron, baner promocji, zdjęcia modułów, logo i ikony są w `assets/cnh/`. Strona 2 ma tabelę produktów („Kompleksowa oferta”), a strona 3 ma moduły portalu i przycisk w sekcji kontaktu. Przypis promocji: opłata wstępna 30%, tak jak na makiecie. Baner i przypis CNH wymienia okresowo (Poczta Dealerska) — trzeba wtedy podmienić `cnh-promocja.jpg` i tekst `.p3`.

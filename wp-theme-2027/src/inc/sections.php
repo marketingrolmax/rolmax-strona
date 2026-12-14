@@ -158,7 +158,7 @@ function rx_p( $s, $k ) { return rx_tok( wp_kses_post( isset( $s[ $k ] ) ? $s[ $
 function rx_url( $s, $k ) {
 	$v = isset( $s[ $k ] ) ? $s[ $k ] : '';
 	if ( is_array( $v ) ) $v = isset( $v['url'] ) ? $v['url'] : '';
-	return esc_attr( $v === '' ? '#' : $v );
+	return esc_attr( $v === '' ? '#' : rx_real( $v ) );
 }
 function rx_media( $s, $k ) { return esc_url( rx_asset( isset( $s[ $k ] ) ? $s[ $k ] : '' ) ); }
 
